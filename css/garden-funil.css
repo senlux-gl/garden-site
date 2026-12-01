@@ -31,6 +31,10 @@
 .funil__campo input{ width:100%; min-height:52px; padding:.7rem .9rem; font:inherit; font-size:1rem; border:1px solid #B9BFA8; border-radius:10px; background:#fff; color:var(--carvao); }
 .funil__resumo{ list-style:none; margin:0 0 .5rem; padding:.8rem 1rem; background:var(--salvia-cl); border-radius:10px; display:grid; gap:.3rem; font-size:.92rem; }
 .funil__resumo b{ display:inline-block; min-width:5.5rem; font-weight:600; color:var(--folha-esc); }
+.funil__dica{ margin:.2rem 0 0; font-size:.85rem; color:var(--cinza); }
+.funil__erro{ margin:-.4rem 0 .8rem; font-size:.9rem; color:#8A2E1F; }
+.funil__campo input[aria-invalid="true"]{ border-color:#8A2E1F; }
+.funil__campo input:focus{ outline:2px solid var(--mata); outline-offset:1px; }
 .funil__aviso{ margin:0 0 1rem; padding:.7rem .9rem; border-left:3px solid #C9B27A; background:#FBF6E8; font-size:.9rem; color:var(--carvao); }
 .funil__acoes{ display:flex; align-items:center; justify-content:space-between; gap:.75rem; margin-top:1rem; }
 .funil__voltar{ min-height:44px; padding:0 .4rem; border:0; background:none; font:inherit; font-size:.92rem; color:var(--cinza); cursor:pointer; text-decoration:underline; text-underline-offset:3px; }

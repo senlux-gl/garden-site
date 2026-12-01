@@ -1,10 +1,16 @@
 /* Espaço Garden: funil de qualificação (22/10/2026).
    Mesmo formato da Koisa Linda (/agendar-perfil): ocasião → data → convidados → investimento/formato → nome,
    uma pergunta por tela. Termina no WhatsApp do Garden com as respostas já escritas, para a Gabi atender
-   sabendo quem é. Não grava nada em servidor. */
+   sabendo quem é.
+   01/12/2026, pedido do Guilherme ("no site, antes"): a última tela pede nome e WhatsApp e grava no
+   sistema do Garden ANTES de abrir o WhatsApp, para a equipe ter o contato de quem toca e não manda a
+   mensagem. Se a gravação falhar, o WhatsApp abre do mesmo jeito. Nome e telefone nunca vão para a Meta
+   ou o Google. */
 (function(){
   "use strict";
   var NUM = "5521990782367";
+  /* sistema do Garden; vazio = não grava e o funil segue como antes */
+  var CADASTRO = "https://garden.senlux.com.br/v1/publico/cadastro-site";
   var doc = document;
   var pagina = (doc.body.dataset.pagina || "inicio");
 
@@ -26,6 +32,7 @@
   Object.keys(T).forEach(function(k){ T[k].ops.forEach(function(o){ ROTULO[k+":"+o[0]] = o[1]; }); });
 
   function passos(r){
+    if (r.direto) return ["nome"];
     var p = ["tipo","quando","convidados"];
     p.push(r.tipo === "empresa" ? "formato" : "proposta");
     p.push("nome");
@@ -52,13 +59,39 @@
   doc.body.appendChild(d);
   var $ = function(s){ return d.querySelector(s); };
   var r = {}, i = 0, origem = "site", seq = [], vistos = {};
-  /* 14/11/2026, pedido do Guilherme: "tudo múltipla escolha", o lead não tem paciência para digitar.
-     A última tela não tem campo: só o resumo e o botão. Nome e data ficam para a conversa. */
+  /* 14/11/2026: "tudo múltipla escolha". 01/12/2026: a exceção é a última tela, só nome e WhatsApp,
+     com o teclado certo em cada campo. */
   function wa(texto){ return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(texto); }
 
   /* medição do Garden (js/garden-medicao.js); sem o arquivo ou sem IDs, não faz nada */
   function medir(ev, dados){ if (window.GardenMedicao) window.GardenMedicao.medir(ev, dados); }
   function marca(){ var et = window.GardenMedicao && window.GardenMedicao.etiqueta(); return et ? "-" + et : ""; }
+
+  /* celular do Brasil: DDD + 8 ou 9 dígitos, com ou sem 55; devolve 55DDNNNNNNNNN ou "" */
+  function celular(v){
+    var n = String(v || "").replace(/\D/g, "");
+    if (n.length >= 12 && n.indexOf("55") === 0) n = n.slice(2);
+    if (n.length === 11 && n.charAt(2) === "9" && /^[1-9]{2}/.test(n)) return "55" + n;
+    if (n.length === 10 && /^[1-9]{2}[2-5]/.test(n)) return "55" + n;
+    return "";
+  }
+  function mascara(v){
+    var n = String(v || "").replace(/\D/g, "").slice(0, 11);
+    if (n.length <= 2) return n.length ? "(" + n : "";
+    if (n.length <= 6) return "(" + n.slice(0,2) + ") " + n.slice(2);
+    if (n.length <= 10) return "(" + n.slice(0,2) + ") " + n.slice(2,6) + "-" + n.slice(6);
+    return "(" + n.slice(0,2) + ") " + n.slice(2,7) + "-" + n.slice(7);
+  }
+  function gravar(){
+    if (!CADASTRO) return;
+    var o = {};
+    try { o = JSON.parse(sessionStorage.getItem("garden_origem") || "{}"); } catch(e){}
+    var corpo = JSON.stringify({ nome: r.nome, celular: r.celular, evento: r.tipo || "", quando: r.quando || "",
+      pessoas: r.convidados || "", proposta: r.proposta || "", formato: r.formato || "", origem: origem,
+      etiqueta: (marca() || "").replace(/^-/, ""), fonte: o.fonte || "", campanha: o.campanha || "", pagina: location.pathname });
+    try { fetch(CADASTRO, { method: "POST", mode: "cors", keepalive: true, credentials: "omit",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo }).catch(function(){}); } catch(e){}
+  }
 
   function mensagem(){
     var l = ["Olá! Vim pelo site do Espaço Garden."];
@@ -87,28 +120,61 @@
   function render(){
     seq = passos(r);
     var k = seq[i], total = seq.length;
+    $(".funil__direto").hidden = k === "nome";
     $(".funil__barra span").style.width = Math.round((i) / total * 100) + "%";
     $(".funil__passo").textContent = k === "nome" ? "Último passo" : "Pergunta " + (i+1) + " de " + (total-1);
     $(".funil__voltar").style.visibility = i ? "visible" : "hidden";
     var corpo = $(".funil__corpo"), seguir = $(".funil__seguir"), av = $(".funil__aviso");
     corpo.textContent = ""; av.hidden = true;
     if (k === "nome"){
-      $(".funil__titulo").textContent = "Pronto. É só mandar no WhatsApp.";
+      $(".funil__passo").textContent = r.direto ? "Antes de abrir o WhatsApp" : "Último passo";
+      $(".funil__titulo").textContent = "Seu nome e WhatsApp";
       var txt = aviso();
       if (txt){ av.textContent = txt; av.hidden = false; }
       var res = doc.createElement("ul"); res.className = "funil__resumo";
       [["Evento",ROTULO["tipo:"+r.tipo]],["Quando",ROTULO["quando:"+r.quando]],["Pessoas",ROTULO["convidados:"+r.convidados]],
        r.formato ? ["Formato",ROTULO["formato:"+r.formato]] : null, r.proposta ? ["Proposta",ROTULO["proposta:"+r.proposta]] : null]
         .filter(Boolean).forEach(function(x){ var li = doc.createElement("li"); var b = doc.createElement("b"); b.textContent = x[0]; li.appendChild(b); li.appendChild(doc.createTextNode(x[1] || "-")); res.appendChild(li); });
-      corpo.appendChild(res);
-      seguir.hidden = false; seguir.textContent = r.tipo === "empresa" ? "Receber proposta no WhatsApp" : "Consultar data no WhatsApp";
+      if (!r.direto) corpo.appendChild(res);
+      function campo(rotulo, nome, attrs){
+        var l = doc.createElement("label"); l.className = "funil__campo";
+        var sp = doc.createElement("span"); sp.textContent = rotulo; l.appendChild(sp);
+        var inp = doc.createElement("input"); inp.name = nome; inp.required = true;
+        Object.keys(attrs).forEach(function(a){ inp.setAttribute(a, attrs[a]); });
+        l.appendChild(inp); corpo.appendChild(l); return inp;
+      }
+      var iNome = campo("Seu nome", "nome", { type:"text", autocomplete:"name", autocapitalize:"words", maxlength:"60", enterkeyhint:"next" });
+      var iCel = campo("Seu WhatsApp com DDD", "celular", { type:"tel", inputmode:"tel", autocomplete:"tel-national", placeholder:"(21) 99999-9999", maxlength:"16", enterkeyhint:"go" });
+      iNome.value = r.nome || ""; iCel.value = r.celular ? mascara(r.celular.slice(2)) : "";
+      var erro = doc.createElement("p"); erro.className = "funil__erro"; erro.setAttribute("role","alert"); erro.hidden = true; corpo.appendChild(erro);
+      var lgpd = doc.createElement("p"); lgpd.className = "funil__dica";
+      lgpd.textContent = "Usamos só para falar com você sobre o seu evento."; corpo.appendChild(lgpd);
+      iCel.addEventListener("input", function(){ iCel.value = mascara(iCel.value); });
+      iNome.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); iCel.focus(); } });
+      iCel.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); seguir.click(); } });
+      seguir.hidden = false;
+      seguir.textContent = r.direto ? "Abrir o WhatsApp" : (r.tipo === "empresa" ? "Receber proposta no WhatsApp" : "Consultar data no WhatsApp");
       seguir.onclick = function(){
-        medir("generate_lead", { oferta: r.proposta || r.formato || "", evento: r.tipo, quando: r.quando, pessoas: r.convidados, origem: origem });
-        window.open(wa(mensagem()), "_blank", "noopener");
+        var nome = iNome.value.replace(/\s+/g, " ").trim().slice(0, 60);
+        var cel = celular(iCel.value);
+        iNome.removeAttribute("aria-invalid"); iCel.removeAttribute("aria-invalid"); erro.hidden = true;
+        if (nome.length < 2){ erro.textContent = "Escreva o seu nome."; erro.hidden = false; iNome.setAttribute("aria-invalid","true"); iNome.focus(); return; }
+        if (!cel){ erro.textContent = "Confira o WhatsApp: DDD e número, como (21) 99999-9999."; erro.hidden = false; iCel.setAttribute("aria-invalid","true"); iCel.focus(); return; }
+        r.nome = nome; r.celular = cel;
+        gravar();
+        if (r.direto){
+          medir("contato_direto", { origem: origem });
+          var t = (window.GARDEN_SAUDACAO || "Olá! Vim pelo site e gostaria de agendar uma visita ao Espaço Garden.");
+          t = t.replace(/^Olá!/, "Olá! Sou " + nome + ".") + " [direto-" + origem + marca() + "]";
+          window.open(wa(t), "_blank", "noopener");
+        } else {
+          medir("generate_lead", { oferta: r.proposta || r.formato || "", evento: r.tipo, quando: r.quando, pessoas: r.convidados, origem: origem });
+          window.open(wa(mensagem()), "_blank", "noopener");
+        }
         $(".funil__barra span").style.width = "100%";
         d.close();
       };
-      setTimeout(function(){ seguir.focus(); }, 50);
+      setTimeout(function(){ (iNome.value ? iCel : iNome).focus(); }, 50);
       return;
     }
     seguir.hidden = true;
@@ -147,9 +213,9 @@
   d.addEventListener("click", function(e){ if (e.target === d) d.close(); });
   $(".funil__pular").addEventListener("click", function(e){
     e.preventDefault();
-    var t = (window.GARDEN_SAUDACAO || "Olá! Vim pelo site e gostaria de agendar uma visita ao Espaço Garden.") + " [direto-" + origem + marca() + "]";
-    medir("contato_direto", { origem: origem });
-    window.open(wa(t), "_blank", "noopener"); d.close();
+    /* 01/12/2026: quem pula as perguntas também deixa nome e WhatsApp antes */
+    var guardado = { nome: r.nome, celular: r.celular };
+    r = { direto: true, nome: guardado.nome, celular: guardado.celular }; i = 0; render();
   });
 
   /* todo botão de WhatsApp do site passa pelo funil */
