@@ -10,7 +10,7 @@
   "use strict";
   var NUM = "5521990782367";
   /* sistema do Garden; vazio = não grava e o funil segue como antes */
-  var CADASTRO = "https://garden.senlux.com.br/api/publico/cadastro-site";
+  var CADASTRO = "https://garden.senlux.com.br/v1/publico/cadastro-site";
   var doc = document;
   var pagina = (doc.body.dataset.pagina || "inicio");
 
