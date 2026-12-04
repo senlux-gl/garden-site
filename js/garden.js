@@ -13,7 +13,7 @@ const GARDEN = {
   saudacao: window.GARDEN_SAUDACAO || "Olá! Vim pelo site e gostaria de agendar uma visita ao Espaço Garden.",
 
   endereco: "Estr. Caetano Monteiro, 4036 — Pendotiba, Niterói/RJ, CEP 24320-570",
-  visitas:  "Terça a sábado, das 10h às 18h"
+  visitas:  "Terça a sábado, das 10h às 17h30"
 };
 
 /* ── monta os links de WhatsApp ─────────────────────────── */
