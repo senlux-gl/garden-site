@@ -63,6 +63,24 @@
      com o teclado certo em cada campo. */
   function wa(texto){ return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(texto); }
 
+  /* 04/12/2026: saída única para o WhatsApp (funil e direto). No celular, no Safari do iPhone e no
+     navegador do Instagram, nova aba some ou é bloqueada: abre NA MESMA ABA, sem popup. No computador,
+     nova aba como antes; se o navegador bloquear, cai na mesma aba. O cadastro já saiu com keepalive. */
+  function celularOuApp(){
+    var n = window.navigator || {}, ua = n.userAgent || "";
+    if (/Android|iPhone|iPad|iPod|Mobi|Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/i.test(ua)) return true;
+    return /Macintosh/.test(ua) && n.maxTouchPoints > 1; /* iPad em modo computador */
+  }
+  function abrirWhatsApp(url){
+    if (!celularOuApp()){
+      var w = null;
+      try { w = window.open(url, "_blank"); } catch(e){}
+      if (w){ try { w.opener = null; } catch(e){} return "nova-aba"; }
+    }
+    window.location.href = url;
+    return "mesma-aba";
+  }
+
   /* medição do Garden (js/garden-medicao.js); sem o arquivo ou sem IDs, não faz nada */
   function medir(ev, dados){ if (window.GardenMedicao) window.GardenMedicao.medir(ev, dados); }
   function marca(){ var et = window.GardenMedicao && window.GardenMedicao.etiqueta(); return et ? "-" + et : ""; }
@@ -153,7 +171,7 @@
       iNome.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); iCel.focus(); } });
       iCel.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); seguir.click(); } });
       seguir.hidden = false;
-      seguir.textContent = r.direto ? "Abrir o WhatsApp" : (r.tipo === "empresa" ? "Receber proposta no WhatsApp" : "Consultar data no WhatsApp");
+      seguir.textContent = r.direto ? "Abrir o WhatsApp" : (r.tipo === "empresa" ? "Receber proposta no WhatsApp" : "Solicitar visita no WhatsApp");
       seguir.onclick = function(){
         var nome = iNome.value.replace(/\s+/g, " ").trim().slice(0, 60);
         var cel = celular(iCel.value);
@@ -166,10 +184,10 @@
           medir("contato_direto", { origem: origem });
           var t = (window.GARDEN_SAUDACAO || "Olá! Vim pelo site e gostaria de agendar uma visita ao Espaço Garden.");
           t = t.replace(/^Olá!/, "Olá! Sou " + nome + ".") + " [direto-" + origem + marca() + "]";
-          window.open(wa(t), "_blank", "noopener");
+          abrirWhatsApp(wa(t));
         } else {
           medir("generate_lead", { oferta: r.proposta || r.formato || "", evento: r.tipo, quando: r.quando, pessoas: r.convidados, origem: origem });
-          window.open(wa(mensagem()), "_blank", "noopener");
+          abrirWhatsApp(wa(mensagem()));
         }
         $(".funil__barra span").style.width = "100%";
         d.close();
@@ -232,5 +250,5 @@
     abrir(org, preset, prop);
   }, true);
 
-  window.GardenFunil = { abrir: abrir };
+  window.GardenFunil = { abrir: abrir, abrirWhatsApp: abrirWhatsApp, celular: celularOuApp };
 })();
