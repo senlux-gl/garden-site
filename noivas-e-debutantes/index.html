@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="/css/garden-chegada.css">
 <link rel="stylesheet" href="/css/garden-jornada.css">
 <link rel="stylesheet" href="/css/garden-premium.css">
+<link rel="stylesheet" href="/css/garden-anuncio.css">
 </head>
 <body data-pagina="noivas-e-debutantes" data-publico="geral">
 <script>(function(){var q=new URLSearchParams(location.search),c=q.get("utm_campaign")||"";if(!c){try{c=JSON.parse(sessionStorage.getItem("garden_origem")||"{}").campanha||"";}catch(e){}}var p=q.get("p")||(/^casamento/.test(c)?"casamento":/^15anos/.test(c)?"15anos":"geral");if(/^(casamento|15anos|geral)$/.test(p))document.body.setAttribute("data-publico",p);})();</script>
@@ -37,149 +38,85 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo" id="topo">
   <div class="wrap topo__linha">
-    <a class="topo__marca" href="/" aria-label="Espaço Garden Eventos, início">
+    <span class="topo__marca" role="img" aria-label="Espaço Garden Eventos">
       <img src="/img/logo-garden.png" alt="" width="52" height="52" class="topo__logo">
       <span class="topo__nome"><strong>Espaço Garden</strong><em>Eventos</em></span>
-    </a>
-    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
-    <nav class="topo__nav" id="menu" aria-label="Navegação principal">
-      <a href="/">Início</a>
-      <a href="/noivas-e-debutantes/" aria-current="page">Noivas e debutantes</a>
-      <a href="/corporativo/">Corporativo</a>
-      <a href="/portfolio/">Portfólio</a>
-    </nav>
-    <a class="btn btn--pequeno js-whats" href="#" data-origem="noivas-topo">Consultar data</a>
+    </span>
+    <a class="btn btn--pequeno js-whats" href="#" data-origem="noivas-topo">Agendar visita</a>
   </div>
 </header>
 <main id="conteudo">
-
-  <section class="chegada" aria-labelledby="chegada-titulo">
-    <div class="chegada__foto">
-      <img src="/img/espaco-fachada.webp" alt="Fachada do Espaço Garden à noite, com a fonte e o jardim iluminados" width="1200" height="900" fetchpriority="high">
-      <p class="chegada__vagas"><i></i>Agenda 2027: restam poucas vagas</p>
-    </div>
-    <div class="chegada__bloco">
-      <div class="chegada__texto">
-        <p class="chegada__topo"><span data-so="casamento">Casamento</span><span data-so="15anos">15 anos</span><span data-so="geral">Casamento e 15 anos</span> &middot; Pendotiba, Niterói</p>
-        <h1 id="chegada-titulo"><span data-so="casamento">O casamento inteiro num lugar só.</span><span data-so="15anos">Os 15 anos inteiros num lugar só.</span><span data-so="geral">A festa inteira num lugar só.</span></h1>
-        <ul class="chegada__itens" aria-label="O que vem junto">
-          <li>Buffet da casa</li><li>Bolo e doces</li><li>Flores naturais</li><li>DJ, som e luz</li>
-        </ul>
-        <div class="chegada__preco">
-          <p><strong><span data-so="casamento">Casamento</span><span data-so="15anos">15 anos</span><span data-so="geral">Casamento ou 15 anos</span></strong>100 convidados &middot; 2027 &middot; domingo a quinta</p>
-          <p class="chegada__valor"><small>a partir de</small>R$&nbsp;29.900</p>
-        </div>
-        <a class="btn chegada__botao js-whats" href="#" data-origem="noivas-hero">Consulte sua data <span class="chegada__seta" aria-hidden="true">&rarr;</span></a>
-        <p class="chegada__ajuda">Leva 30 segundos: poucos toques, seu nome e WhatsApp. A resposta vem no WhatsApp, com horários para visitar o espaço.</p>
-        <a class="chegada__link" href="#dor">Ver como funciona, com calma</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="secao" id="dor">
-    <div class="wrap dor">
-      <p class="degrau" data-reveal><b>1</b>O jeito comum</p>
-      <h2 data-reveal style="--atraso:80ms"><span data-so="casamento">Casar costuma virar um segundo emprego.</span><span data-so="15anos">Os 15 anos costumam virar um segundo emprego para a família.</span><span data-so="geral">Uma festa grande costuma virar um segundo emprego.</span></h2>
-      <p class="secao__intro" data-reveal style="--atraso:140ms">Cada parte da festa é um fornecedor diferente. E no dia, alguém precisa fazer tudo isso conversar.</p>
-      <ul class="dor__lista" data-reveal style="--atraso:200ms">
-        <li>Lugar da festa <span>um contrato</span></li>
-        <li>Buffet <span>outro contrato</span></li>
-        <li>Decoração e flores <span>mais uma visita</span></li>
-        <li>Bolo e doces <span>mais um sinal</span></li>
-        <li>DJ, som e iluminação <span>mais uma agenda</span></li>
-        <li data-so="casamento geral">Lugar da cerimônia <span>mais um endereço</span></li>
-        <li data-so="15anos">Lugar das fotos <span>mais um endereço</span></li>
+<section class="chegada chegada--v2" aria-labelledby="chegada-titulo">
+  <p class="faixa"><span>Soft a partir de <b>R$&nbsp;29.900</b> &middot; domingo a quinta</span><span>Diamante a partir de <b>R$&nbsp;41.500</b> &middot; todos os dias</span><small>Para 100 convidados, em 2027. Na Soft, a cerimônia externa é à parte.</small></p>
+  <div class="chegada__foto chegada__fotos">
+    <img class="f-a" data-so="casamento geral" src="/img/real-hero-cerimonia.webp" alt="Cerimônia de casamento no salão do Garden, com os noivos de costas no altar, convidados sentados e lustres de cristal" width="1500" height="870" fetchpriority="high">
+    <img class="f-a" data-so="15anos" src="/img/real-pista-led.webp" alt="Salão do Garden com lustre de cristal, pista de LED e sofás" width="1000" height="573" fetchpriority="high">
+    <img class="f-b" src="/img/real-bolo-doces.webp" alt="Mesa de bolo e doces com arranjos de flores e cortina de luzes" width="1000" height="573">
+    <img class="f-c" data-so="casamento geral" src="/img/real-pista-led.webp" alt="Salão com lustre de cristal, pista de LED e sofás" width="1000" height="573">
+    <img class="f-c" data-so="15anos" src="/img/espaco-cascata.webp" alt="Cascata do jardim, cenário para as fotos" width="1200" height="900">
+    <img class="f-d" src="/img/real-buffet.webp" alt="Mesa comprida posta para o jantar, com cadeiras, flores e pratos" width="1000" height="573">
+    <img class="f-e" data-so="casamento geral" src="/img/real-portao-corredor.webp" alt="Portão de ferro aberto e, ao fundo, a noiva no corredor de LED sob o lustre" width="800" height="1055">
+    <p class="chegada__vagas"><i></i>Agenda 2027: restam poucas vagas</p>
+  </div>
+  <div class="chegada__bloco">
+    <div class="chegada__texto">
+      <p class="chegada__topo"><span data-so="casamento">Casamento</span><span data-so="15anos">15 anos</span><span data-so="geral">Casamento e 15 anos</span> &middot; Pendotiba, Niterói</p>
+      <h1 id="chegada-titulo"><span data-so="casamento">Seu casamento para 100 convidados, com tudo junto num lugar só.</span><span data-so="15anos">Seus 15 anos para 100 convidados, com tudo junto num lugar só.</span><span data-so="geral">Sua festa para 100 convidados, com tudo junto num lugar só.</span></h1>
+      <ul class="pilares" aria-label="O que vem junto">
+        <li><b>Buffet.</b> Feito pelos chefs da casa.</li>
+        <li><b>Decoração.</b> Montada pela casa, com flores naturais.</li>
+        <li><b>Festa.</b> Até o fim, com DJ, som e pista de LED.</li>
       </ul>
-      <p class="dor__fim" data-reveal>Seis conversas, seis prazos, seis sinais. <span data-so="casamento">É aqui que muita noiva cansa antes da festa.</span><span data-so="15anos">É aqui que muita família cansa antes da festa.</span><span data-so="geral">É aqui que muita gente cansa antes da festa.</span></p>
+      <a class="btn chegada__botao js-whats" href="#" data-origem="noivas-hero">Agendar visita <span class="chegada__seta" aria-hidden="true">&rarr;</span></a>
+      <p class="minimo"><strong>Eventos a partir de 100 convidados.</strong> Com menos, a gerência avalia caso a caso.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="secao secao--claro" id="virada">
-    <div class="wrap virada">
-      <img src="/img/espaco-salao-casamento.webp" alt="Salão do Garden montado para festa, com árvores brancas" loading="lazy" width="1200" height="900" data-reveal>
-      <div>
-        <p class="degrau" data-reveal><b>2</b>No Garden</p>
-        <h2 data-reveal style="--atraso:80ms">Aqui vem tudo junto. Você só escolhe a proposta.</h2>
-        <ul class="virada__itens" data-reveal style="--atraso:160ms">
-          <li>Buffet com chefs da casa</li><li>Bolo e doces</li>
-          <li>Decoração dentro e fora</li><li>Flores naturais</li>
-          <li>Mobiliário</li><li>Pista de LED</li>
-          <li>DJ, som e iluminação</li><li>Bebidas inclusas</li>
-          <li>Gerador próprio</li><li>Mais de 70 vagas</li>
-        </ul>
-        <p class="virada__nota" data-reveal><span data-so="casamento geral">Cerimônia no salão ou no jardim. Na proposta Soft, a cerimônia externa é à parte.</span><span data-so="15anos">Jardim para a entrada e as fotos da aniversariante, sem sair do espaço.</span></p>
-      </div>
+<section class="secao" id="junto">
+  <div class="wrap">
+    <p class="sobrancelha" data-reveal>Da visita à festa</p>
+    <h2 data-reveal style="--atraso:80ms">Você vem ver. A gente cuida do resto.</h2>
+    <ol class="tres">
+      <li data-reveal><img src="/img/espaco-jardim.webp" alt="Bancos e passadeira debaixo dos bambus no jardim" loading="lazy" width="1200" height="675"><span class="tres__n">1</span><h3>A visita</h3><p>Uma hora, com hora marcada, de terça a sábado. Você conhece o jardim e o salão.</p></li>
+      <li data-reveal style="--atraso:100ms"><img src="/img/espaco-mesa-imperial.webp" alt="Mesa imperial posta para o jantar" loading="lazy" width="1200" height="900"><span class="tres__n">2</span><h3>A degustação</h3><p>Com a gerência, em outro dia, depois da visita. Você prova o cardápio com calma.</p></li>
+      <li data-reveal style="--atraso:200ms"><img src="/img/espaco-fachada.webp" alt="Fachada do Espaço Garden à noite, com a fonte e o jardim iluminados" loading="lazy" width="1200" height="900"><span class="tres__n">3</span><h3>A reserva</h3><p>Sinal a partir de 10% e o restante parcelado por mês até 30 dias antes.</p></li>
+    </ol>
+    <p class="virada__nota" data-reveal><span data-so="casamento geral">Cerimônia no salão ou no jardim. Na proposta Soft, a cerimônia externa é à parte.</span><span data-so="15anos">Jardim para a entrada e as fotos da aniversariante, sem sair do espaço.</span></p>
+    <div class="seguir"><a class="btn js-whats" href="#" data-origem="noivas-junto">Agendar visita</a></div>
+  </div>
+</section>
+
+<section class="secao felizes" id="felizes">
+  <div class="wrap">
+    <p class="sobrancelha" data-reveal><span data-so="casamento">Quem já casou aqui</span><span data-so="15anos geral">Quem já fez a festa aqui</span></p>
+    <h2 data-reveal style="--atraso:80ms"><span data-so="casamento">Noivas felizes contam melhor do que a gente.</span><span data-so="15anos geral">Quem fez a festa aqui conta melhor do que a gente.</span></h2>
+    <div class="casais" data-so="casamento geral">
+      <figure data-reveal><img src="/img/casal-chafariz.webp" alt="Noivos abraçados e sorrindo no chafariz do Garden, à noite" loading="lazy" width="720" height="900"></figure>
+      <figure data-reveal style="--atraso:100ms"><img src="/img/casal-cerimonia.webp" alt="Noiva e noivo sorrindo no altar do jardim" loading="lazy" width="720" height="900"></figure>
+      <figure data-reveal style="--atraso:200ms"><img src="/img/casal-jardim-noite.webp" alt="Casal de mãos dadas no jardim iluminado" loading="lazy" width="720" height="900"></figure>
+      <figure data-reveal style="--atraso:300ms"><img src="/img/casal-beijo-salao.webp" alt="Beijo dos noivos na pista do salão, com os convidados em volta" loading="lazy" width="720" height="900"></figure>
     </div>
-  </section>
-
-  <section class="secao felizes" id="felizes">
+    <p class="casais__legenda" data-reveal data-so="casamento geral">Casais que fizeram o casamento no Garden.</p>
+    <div class="nota-google" data-reveal style="--atraso:140ms"><strong>4,8</strong><p><span class="estrelas" aria-hidden="true"></span>563 avaliações no Google</p></div>
+    <div class="falas">
+      <figure class="fala" data-reveal data-so="casamento geral"><blockquote>&ldquo;Nosso casamento foi incrível e organização estava impecável graças a todos os funcionários.&rdquo;</blockquote><figcaption>Gabriella V. &middot; avaliação no Google</figcaption></figure>
+      <figure class="fala" data-reveal style="--atraso:120ms" data-so="15anos geral"><blockquote>&ldquo;Um local lindo, bem estruturado, com estacionamento. Uma excelente opção para festas.&rdquo;</blockquote><figcaption>Luciano C. &middot; avaliação no Google</figcaption></figure>
+      <figure class="fala" data-reveal style="--atraso:240ms" data-so="casamento geral"><blockquote>&ldquo;Casei no Garden em 2021 e tive a festa dos sonhos. Pacote completo, com cuidado e atenção aos desejos dos noivos.&rdquo;</blockquote><figcaption>Tatiana C. &middot; avaliação no Google</figcaption></figure>
+    </div>
+    <p class="felizes__fonte">Trechos de avaliações públicas no perfil do Espaço Garden no Google.</p>
+  </div>
+</section>
+<section class="secao" id="propostas">
     <div class="wrap">
-      <p class="degrau" data-reveal><b>3</b><span data-so="casamento">Quem já casou aqui</span><span data-so="15anos geral">Quem já fez a festa aqui</span></p>
-      <h2 data-reveal style="--atraso:80ms"><span data-so="casamento">Noivas felizes contam melhor do que a gente.</span><span data-so="15anos geral">Quem fez a festa aqui conta melhor do que a gente.</span></h2>
-      <div class="casais" data-so="casamento geral">
-        <figure data-reveal><img src="/img/casal-chafariz.webp" alt="Noivos abraçados e sorrindo no chafariz do Garden, à noite" loading="lazy" width="720" height="900"></figure>
-        <figure data-reveal style="--atraso:100ms"><img src="/img/casal-cerimonia.webp" alt="Noiva e noivo sorrindo no altar do jardim" loading="lazy" width="720" height="900"></figure>
-        <figure data-reveal style="--atraso:200ms"><img src="/img/casal-jardim-noite.webp" alt="Casal de mãos dadas no jardim iluminado" loading="lazy" width="720" height="900"></figure>
-        <figure data-reveal style="--atraso:300ms"><img src="/img/casal-beijo-salao.webp" alt="Beijo dos noivos na pista do salão, com os convidados em volta" loading="lazy" width="720" height="900"></figure>
-      </div>
-      <p class="casais__legenda" data-reveal data-so="casamento geral">Casais que fizeram o casamento no Garden.</p>
-      <div class="nota-google" data-reveal style="--atraso:140ms">
-        <strong>4,8</strong>
-        <p><span class="estrelas" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>563 avaliações no Google</p>
-      </div>
-      <div class="falas">
-        <figure class="fala" data-reveal data-so="casamento geral">
-          <blockquote>&ldquo;Nosso casamento foi incrível e organização estava impecável graças a todos os funcionários.&rdquo;</blockquote>
-          <figcaption>Gabriella V. &middot; avaliação no Google</figcaption>
-        </figure>
-        <figure class="fala" data-reveal style="--atraso:120ms" data-so="casamento">
-          <blockquote>&ldquo;Casei nesse lugar incrível, e foi mais do que perfeito! A comida estava deliciosa, elogiada por todos os convidados.&rdquo;</blockquote>
-          <figcaption>Sabrina S. &middot; avaliação no Google</figcaption>
-        </figure>
-        <figure class="fala" data-reveal style="--atraso:120ms" data-so="15anos geral">
-          <blockquote>&ldquo;Um local lindo, bem estruturado, com estacionamento. Uma excelente opção para festas.&rdquo;</blockquote>
-          <figcaption>Luciano C. &middot; avaliação no Google</figcaption>
-        </figure>
-        <figure class="fala" data-reveal style="--atraso:240ms" data-so="casamento geral">
-          <blockquote>&ldquo;Casei no Garden em 2021 e tive a festa dos sonhos. Pacote completo, com cuidado e atenção aos desejos dos noivos.&rdquo;</blockquote>
-          <figcaption>Tatiana C. &middot; avaliação no Google</figcaption>
-        </figure>
-      </div>
-      <p class="felizes__fonte">Trechos de avaliações públicas no perfil do Espaço Garden no Google.</p>
-      <div class="seguir"><a class="btn js-whats" href="#" data-origem="noivas-felizes"><span data-so="casamento">Quero casar no Garden</span><span data-so="15anos">Quero os 15 anos no Garden</span><span data-so="geral">Quero minha festa no Garden</span></a></div>
-    </div>
-  </section>
-
-  <section class="secao" id="acreditar">
-    <div class="wrap">
-      <p class="degrau" data-reveal><b>4</b>Ver para acreditar</p>
-      <h2 data-reveal style="--atraso:80ms">Fotos reais do espaço, sem montagem.</h2>
-      <div class="acreditar">
-        <figure data-reveal data-so="casamento geral"><img src="/img/espaco-cerimonia-interna.webp" alt="Cerimônia no salão com lustres e passadeira de LED" loading="lazy" width="1200" height="900"><figcaption>Cerimônia no salão</figcaption></figure>
-        <figure data-reveal data-so="15anos"><img src="/img/espaco-salao-festa.webp" alt="Salão montado para festa, com teto de flores" loading="lazy" width="1200" height="675"><figcaption>Salão de festa</figcaption></figure>
-        <figure data-reveal><img src="/img/espaco-jardim.webp" alt="Bancos e passadeira debaixo dos bambus no jardim" loading="lazy" width="1200" height="675"><figcaption>Jardim de bambus</figcaption></figure>
-        <figure data-reveal><img src="/img/espaco-mesa-imperial.webp" alt="Mesa imperial posta para o jantar" loading="lazy" width="1200" height="900"><figcaption>Mesa imperial</figcaption></figure>
-        <figure data-reveal><img src="/img/espaco-doces.webp" alt="Mesa de doces" loading="lazy" width="1200" height="900"><figcaption>Bolo e doces</figcaption></figure>
-        <figure data-reveal><img src="/img/espaco-pista-telao.webp" alt="Pista de LED e telão no salão" loading="lazy" width="1200" height="900"><figcaption>Pista de LED</figcaption></figure>
-        <figure data-reveal><img src="/img/espaco-cascata.webp" alt="Cascata do jardim, cenário para as fotos" loading="lazy" width="1200" height="900"><figcaption>Cascata para as fotos</figcaption></figure>
-      </div>
-      <div class="seguir"><a class="seguir__mais" href="#propostas">Ver o que vem em cada proposta</a></div>
-    </div>
-  </section>
-
-  <section class="secao" id="propostas">
-    <div class="wrap">
-      <p class="degrau" data-reveal><b>5</b>Escolha a proposta</p>
+      <p class="sobrancelha" data-reveal>O que vem em cada proposta</p>
       <h2 data-reveal style="--atraso:80ms">Duas propostas completas. Nenhum fornecedor para caçar.</h2>
-      <p class="secao__intro" data-reveal style="--atraso:160ms">As duas incluem buffet, bolo e doces, decoração, mobiliário, flores naturais, pista de LED, DJ, som e iluminação. A Diamante é a mais completa: open bar completo, telão de LED, céu de velas e doces finos.</p>
-      <div class="ano-troca" role="tablist" aria-label="Ano do evento" data-reveal>
-        <button type="button" role="tab" aria-selected="true" data-ano="2027">Evento em 2027</button>
-        <button type="button" role="tab" aria-selected="false" data-ano="2028">Evento em 2028</button>
-      </div>
+      
+      <p class="minimo minimo--claro" data-reveal><strong>Eventos a partir de 100 convidados.</strong> Com menos, a gerência avalia caso a caso. Sem preço para menos de 100.</p>
       <div class="pacotes">
         <article class="pacote pacote--destaque" data-reveal>
           <header><h3>Diamante</h3><p class="pacote__dias">Todos os dias, inclusive fim de semana</p></header>
-          <p class="pacote__preco"><span>a partir de</span><strong data-preco-2027="R$&nbsp;41.500" data-preco-2028="R$&nbsp;44.500">R$&nbsp;41.500</strong><span>para 100 convidados &middot; <b class="js-ano-txt">2027</b></span></p>
+          <p class="pacote__preco"><span>a partir de</span><strong>R$&nbsp;41.500</strong><span>para 100 convidados &middot; <b>2027</b></span></p>
           <ul class="pacote__lista">
             <li>Tudo o que a Soft tem</li>
             <li>Open bar completo</li>
@@ -189,11 +126,10 @@
             <li>Bolo personalizado</li>
             <li>Cinco doces finos por convidado</li>
           </ul>
-          <a class="btn js-whats" href="#" data-origem="noivas-diamante">Quero a Diamante</a>
         </article>
         <article class="pacote" data-reveal style="--atraso:140ms">
           <header><h3>Soft</h3><p class="pacote__dias">Domingo a quinta</p></header>
-          <p class="pacote__preco"><span>a partir de</span><strong data-preco-2027="R$&nbsp;29.900" data-preco-2028="R$&nbsp;32.500">R$&nbsp;29.900</strong><span>para 100 convidados &middot; <b class="js-ano-txt">2027</b></span></p>
+          <p class="pacote__preco"><span>a partir de</span><strong>R$&nbsp;29.900</strong><span>para 100 convidados &middot; <b class="js-ano-txt">2027</b></span></p>
           <ul class="pacote__lista">
             <li>Buffet com duas mini porções e estação fixa de massas</li>
             <li>Bolo e doces</li>
@@ -205,65 +141,31 @@
             <li>DJ, som e iluminação profissional</li>
           </ul>
           <p class="pacote__nota">Cerimônia externa à parte.</p>
-          <a class="btn btn--vazado js-whats" href="#" data-origem="noivas-soft">Quero a Soft</a>
         </article>
       </div>
       <div class="aviso" data-reveal>
         <p><strong>Os valores são um ponto de partida.</strong> A base é 100 convidados. Mais gente, data específica ou cerimônia externa mudam o número, e isso a gente fecha na visita.</p>
         <p class="aviso__pagamento">Sinal a partir de 10% e o restante parcelado por mês até 30 dias antes do evento. Diversas formas de pagamento facilitadas.</p>
       </div>
+    <div class="seguir"><a class="btn js-whats" href="#" data-origem="noivas-propostas">Agendar visita</a></div>
     </div>
   </section>
-
-  <section class="secao secao--claro" id="como-funciona">
-    <div class="wrap">
-      <p class="degrau" data-reveal><b>6</b>Como funciona</p>
-      <h2 data-reveal style="--atraso:80ms">Da primeira conversa até o sim.</h2>
-      <ol class="passos">
-        <li data-reveal style="--atraso:0ms">
-          <span class="passos__n">1</span>
-          <h3>Conte a data e o número de convidados</h3>
-          <p>Pelo WhatsApp, a qualquer hora. A equipe responde e marca a sua visita.</p>
-        </li>
-        <li data-reveal style="--atraso:110ms">
-          <span class="passos__n">2</span>
-          <h3>Visite o jardim e o salão</h3>
-          <p>Terça a sábado, das 10h às 17h30, com hora marcada. Leve quem decide com você.</p>
-        </li>
-        <li data-reveal style="--atraso:220ms">
-          <span class="passos__n">3</span>
-          <h3>Degustação com a gerência</h3>
-          <p>Marcada depois da visita, em outro dia, para provar o cardápio com calma.</p>
-        </li>
-        <li data-reveal style="--atraso:330ms">
-          <span class="passos__n">4</span>
-          <h3>Reserve com 10%</h3>
-          <p>O restante em parcelas mensais até 30 dias antes, com diversas formas de pagamento facilitadas.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="secao" id="duvidas">
+<section class="secao" id="duvidas">
     <div class="wrap wrap--estreito">
       <p class="sobrancelha" data-reveal>Antes de chamar</p>
       <h2 data-reveal style="--atraso:80ms">O que mais perguntam.</h2>
       <div class="faq" data-reveal style="--atraso:160ms">
+        <details open>
+          <summary>Qual o mínimo de convidados?</summary>
+          <p>Cem convidados. Se a sua festa for menor, fale com a gente mesmo assim: a gerência avalia caso a caso.</p>
+        </details>
         <details>
           <summary>Preciso contratar buffet ou decoração à parte?</summary>
           <p>Não. Buffet, decoração, flores, mobiliário, DJ, som e iluminação já estão na proposta. Não alugamos só o espaço.</p>
         </details>
         <details>
-          <summary>Qual o mínimo de convidados?</summary>
-          <p>Cem convidados. Se a sua festa for menor, fale com a gente mesmo assim: a gerência avalia caso a caso.</p>
-        </details>
-        <details>
           <summary>A agenda de 2028 já abriu?</summary>
-          <p>Sim. As agendas de 2027 e 2028 estão abertas. Para 2029, deixe seu nome que avisamos quando abrir.</p>
-        </details>
-        <details data-so="casamento geral">
-          <summary>Dá para fazer só a festa, sem cerimônia?</summary>
-          <p>Dá. A cerimônia no espaço é uma opção, não uma obrigação.</p>
+          <p>Sim. As agendas de 2027 e 2028 estão abertas. Em 2028: Soft a partir de R$&nbsp;32.500 e Diamante a partir de R$&nbsp;44.500, para 100 convidados. Para 2029, deixe seu nome que avisamos quando abrir.</p>
         </details>
         <details>
           <summary>O que muda o valor?</summary>
@@ -272,8 +174,7 @@
       </div>
     </div>
   </section>
-
-  <section class="secao" id="onde-fica">
+<section class="secao" id="onde-fica">
     <div class="wrap onde">
       <div class="onde__texto">
         <p class="sobrancelha" data-reveal>Onde fica</p>
@@ -284,26 +185,20 @@
           <dt>Sem visita</dt><dd>Segunda e domingo</dd>
           <dt>Estacionamento</dt><dd>Próprio, mais de 70 vagas</dd>
         </dl>
-        <p class="onde__acoes">
-          <a class="btn js-whats" href="#" data-origem="noivas-onde-fica">Agendar visita</a>
-          <a class="btn btn--vazado" href="https://www.google.com/maps/search/?api=1&amp;query=Estr.+Caetano+Monteiro,+4036,+Pendotiba,+Niter%C3%B3i,+RJ,+24320-570" target="_blank" rel="noopener">Abrir no mapa</a>
-        </p>
       </div>
       <div class="onde__mapa" data-reveal style="--atraso:200ms">
         <iframe title="Mapa do Espaço Garden Eventos em Pendotiba, Niterói" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estr.%20Caetano%20Monteiro%2C%204036%2C%20Pendotiba%2C%20Niter%C3%B3i%2C%20RJ%2C%2024320-570&amp;output=embed"></iframe>
       </div>
     </div>
   </section>
-
-  <section class="fechamento">
+<section class="fechamento">
     <div class="wrap wrap--estreito">
       <h2 data-reveal>Venha ver o jardim e o salão.</h2>
-      <p data-reveal style="--atraso:100ms">Conte a data que você tem em mente. A equipe responde no WhatsApp e marca a sua visita, de terça a sábado.</p>
-      <a class="btn btn--grande js-whats" data-reveal style="--atraso:200ms" href="#" data-origem="noivas-fechamento">Consultar minha data</a>
+      <p data-reveal style="--atraso:100ms">Visitas de terça a sábado, com hora marcada. Eventos a partir de 100 convidados.</p>
+      <a class="btn btn--grande js-whats" data-reveal style="--atraso:200ms" href="#" data-origem="noivas-fechamento">Agendar visita</a>
       <p class="fechamento__nota" data-reveal style="--atraso:300ms">Agenda 2027 e 2028 aberta &middot; Pendotiba, Niterói</p>
     </div>
   </section>
-
 </main>
 <footer class="rodape">
   <div class="wrap rodape__grade">
@@ -312,17 +207,14 @@
       <address>Estr. Caetano Monteiro, 4036, Pendotiba, Niterói/RJ &middot; CEP 24320-570</address>
     </div>
     <nav class="rodape__nav" aria-label="Rodapé">
-      <a href="/">Início</a>
-      <a href="/noivas-e-debutantes/">Noivas e debutantes</a>
-      <a href="/corporativo/">Corporativo</a>
+      <a href="/">Início</a> <a href="/corporativo/">Corporativo</a>
       <a href="/portfolio/">Portfólio</a>
       <a href="https://www.facebook.com/espacogardeneventos" target="_blank" rel="noopener">Facebook</a>
     </nav>
   </div>
   <div class="wrap rodape__base"><p>&copy; <span class="js-ano">2026</span> Espaço Garden Eventos</p></div>
 </footer>
-<div class="fx-barra" aria-label="Ação rápida"><a class="btn btn--vazado" href="#propostas">Valores</a><a class="btn js-whats" href="#" data-origem="noivas-barra">Consultar data</a></div>
-<a class="flutuante js-whats" href="#" data-origem="noivas-flutuante" aria-label="Consultar data pelo WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span>Consultar data</span></a>
+<div class="fx-barra fx-barra--unica" aria-label="Ação rápida"><a class="btn js-whats" href="#" data-origem="noivas-barra">Agendar visita</a></div>
 <script src="/js/garden-publico.js"></script>
 <script src="/js/garden.js"></script>
 <script src="/js/garden-v2.js"></script>

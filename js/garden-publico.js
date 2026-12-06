@@ -9,11 +9,7 @@
   /* o público já foi escolhido no começo da página (script curto logo depois do <body>), para não piscar */
   var p = body.dataset.publico || "geral";
 
-  var SLIDES = {
-    casamento: "/img/espaco-salao-casamento.webp,/img/espaco-cerimonia-interna.webp,/img/espaco-mesa-imperial.webp",
-    "15anos": "/img/espaco-salao-festa.webp,/img/espaco-pista-telao.webp,/img/espaco-doces.webp",
-    geral: "/img/espaco-salao-casamento.webp,/img/espaco-salao-festa.webp,/img/espaco-mesa-imperial.webp"
-  };
+  var SLIDES = { casamento: "", "15anos": "", geral: "" }; /* 06/12: foto real fixa no topo, sem troca */
   var foto = doc.querySelector(".chegada__foto");
   if (foto) foto.dataset.slides = SLIDES[p];
 
@@ -29,4 +25,13 @@
     geral: "Olá! Vim pelo site, página de noivas e debutantes, e quero saber se a minha data está livre no Espaço Garden."
   };
   window.GARDEN_SAUDACAO = SAUDA[p];
+
+  /* ?msg=m1|g1 (como na KL): o título do topo repete a frase do anúncio que trouxe a pessoa.
+     m1 = M1 "vem tudo junto" (o vencedor); g1 = G1 "visita". Sem ?msg, fica a promessa de sempre. */
+  var FRASES = { m1: "Casamento para 100 convidados a partir de R$\u00a029.900? Vem tudo junto.", g1: "Venha ver o Espaço Garden de perto antes de decidir." };
+  var msg = (new URLSearchParams(location.search).get("msg") || "").toLowerCase();
+  var h1 = doc.querySelector(".chegada h1");
+  if (h1 && p !== "15anos" && Object.prototype.hasOwnProperty.call(FRASES, msg)){
+    h1.textContent = FRASES[msg]; h1.setAttribute("data-msg", msg);
+  }
 })();
