@@ -9,6 +9,9 @@
 (function(){
   "use strict";
   var NUM = "5521990782367";
+  /* 06/12/2026. true = como hoje: última tela pede nome e WhatsApp e grava no sistema.
+     false = teste B: o WhatsApp abre logo depois da última pergunta, sem pedir telefone (a Gabi já recebe o nome pela conversa). */
+  var CONTATO_NO_SITE = true;
   /* sistema do Garden; vazio = não grava e o funil segue como antes */
   var CADASTRO = "https://garden.senlux.com.br/v1/publico/cadastro-site";
   var doc = document;
@@ -30,12 +33,16 @@
   };
   var ROTULO = {};
   Object.keys(T).forEach(function(k){ T[k].ops.forEach(function(o){ ROTULO[k+":"+o[0]] = o[1]; }); });
+  /* 06/12: a página de anúncio de casamento e 15 anos sem público definido não pergunta o evento */
+  ROTULO["tipo:festa"] = "Casamento ou 15 anos";
 
   function passos(r){
     if (r.direto) return ["nome"];
+    /* 06/12: casamento e 15 anos não perguntam mais a proposta (o preço das duas já está na página);
+       sem cartões de proposta clicáveis. Empresa segue com o formato. */
     var p = ["tipo","quando","convidados"];
-    p.push(r.tipo === "empresa" ? "formato" : "proposta");
-    p.push("nome");
+    if (r.tipo === "empresa") p.push("formato");
+    if (CONTATO_NO_SITE) p.push("nome");
     return p;
   }
 
@@ -58,7 +65,7 @@
     '</form>';
   doc.body.appendChild(d);
   var $ = function(s){ return d.querySelector(s); };
-  var r = {}, i = 0, origem = "site", seq = [], vistos = {};
+  var r = {}, i = 0, origem = "site", seq = [], vistos = {}, pre = false;
   /* 14/11/2026: "tudo múltipla escolha". 01/12/2026: a exceção é a última tela, só nome e WhatsApp,
      com o teclado certo em cada campo. */
   function wa(texto){ return "https://wa.me/" + NUM + "?text=" + encodeURIComponent(texto); }
@@ -102,6 +109,7 @@
   }
   function gravar(){
     if (!CADASTRO) return;
+    if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return; /* prévia local nunca grava pedido falso */
     var o = {};
     try { o = JSON.parse(sessionStorage.getItem("garden_origem") || "{}"); } catch(e){}
     var corpo = JSON.stringify({ nome: r.nome, celular: r.celular, evento: r.tipo || "", quando: r.quando || "",
@@ -125,9 +133,17 @@
     return l.join("\n");
   }
 
+  /* teste B (CONTATO_NO_SITE = false): sem tela de nome e telefone */
+  function concluirSemContato(){
+    medir("generate_lead", { oferta: r.proposta || r.formato || "", evento: r.tipo, quando: r.quando, pessoas: r.convidados, origem: origem });
+    abrirWhatsApp(wa(mensagem()));
+    $(".funil__barra span").style.width = "100%";
+    d.close();
+  }
+
   function aviso(){
     var a = "";
-    var social = r.tipo === "casamento" || r.tipo === "15anos" || r.tipo === "outro";
+    var social = r.tipo === "casamento" || r.tipo === "15anos" || r.tipo === "outro" || r.tipo === "festa";
     if (social && (r.convidados === "menos50" || r.convidados === "50a99"))
       a = "Nossas propostas de festa partem de 100 convidados. Mande mesmo assim: a gerência avalia o seu caso na visita.";
     if (r.tipo === "empresa" && r.convidados === "menos50")
@@ -137,16 +153,17 @@
 
   function render(){
     seq = passos(r);
-    var k = seq[i], total = seq.length;
-    $(".funil__direto").hidden = k === "nome";
+    var k = seq[i], total = seq.length + (CONTATO_NO_SITE ? 0 : 1);
+    /* 06/12: na página do anúncio só existe um caminho, o das perguntas; sem "falar direto" */
+    $(".funil__direto").hidden = k === "nome" || pagina === "noivas-e-debutantes";
     $(".funil__barra span").style.width = Math.round((i) / total * 100) + "%";
-    $(".funil__passo").textContent = k === "nome" ? "Último passo" : "Pergunta " + (i+1) + " de " + (total-1);
+    $(".funil__passo").textContent = k === "nome" ? "Último passo" : "Pergunta " + (i+1-(pre?1:0)) + " de " + (total-1-(pre?1:0));
     $(".funil__voltar").style.visibility = i ? "visible" : "hidden";
     var corpo = $(".funil__corpo"), seguir = $(".funil__seguir"), av = $(".funil__aviso");
     corpo.textContent = ""; av.hidden = true;
     if (k === "nome"){
       $(".funil__passo").textContent = r.direto ? "Antes de abrir o WhatsApp" : "Último passo";
-      $(".funil__titulo").textContent = "Seu nome e WhatsApp";
+      $(".funil__titulo").textContent = r.tipo === "empresa" ? "Seu nome e WhatsApp" : "Para quem mandamos os horários?";
       var txt = aviso();
       if (txt){ av.textContent = txt; av.hidden = false; }
       var res = doc.createElement("ul"); res.className = "funil__resumo";
@@ -166,12 +183,12 @@
       iNome.value = r.nome || ""; iCel.value = r.celular ? mascara(r.celular.slice(2)) : "";
       var erro = doc.createElement("p"); erro.className = "funil__erro"; erro.setAttribute("role","alert"); erro.hidden = true; corpo.appendChild(erro);
       var lgpd = doc.createElement("p"); lgpd.className = "funil__dica";
-      lgpd.textContent = "Usamos só para falar com você sobre o seu evento."; corpo.appendChild(lgpd);
+      lgpd.textContent = r.tipo === "empresa" ? "Usamos só para falar com você sobre o seu evento." : "Em seguida abrimos o WhatsApp, com horários para a sua visita. Usamos seu contato só para falar sobre o seu evento."; corpo.appendChild(lgpd);
       iCel.addEventListener("input", function(){ iCel.value = mascara(iCel.value); });
       iNome.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); iCel.focus(); } });
       iCel.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); seguir.click(); } });
       seguir.hidden = false;
-      seguir.textContent = r.direto ? "Abrir o WhatsApp" : (r.tipo === "empresa" ? "Receber proposta no WhatsApp" : "Solicitar visita no WhatsApp");
+      seguir.textContent = r.direto ? "Abrir o WhatsApp" : (r.tipo === "empresa" ? "Receber proposta no WhatsApp" : "Agendar visita");
       seguir.onclick = function(){
         var nome = iNome.value.replace(/\s+/g, " ").trim().slice(0, 60);
         var cel = celular(iCel.value);
@@ -209,7 +226,7 @@
         /* 14/11/2026: cada resposta conta uma vez por abertura, para ver em que pergunta a pessoa para */
         if (!vistos[k]){ vistos[k] = 1; medir("funil_resposta", { passo: k, valor: o[0], origem: origem }); }
         b.classList.add("is-marcada");
-        setTimeout(function(){ i++; render(); }, 180);
+        setTimeout(function(){ i++; if (seq[i]) render(); else concluirSemContato(); }, 180);
       });
       grade.appendChild(b);
     });
@@ -217,12 +234,17 @@
     var primeiro = grade.querySelector("button"); if (primeiro) setTimeout(function(){ primeiro.focus(); }, 50);
   }
 
-  function abrir(org, preset, prop){
+  function abrir(org, preset, prop, quando){
     origem = org || pagina; r = {}; i = 0; vistos = {};
+    if (!preset && pagina === "noivas-e-debutantes") preset = "festa";
+    pre = !!preset;
     if (preset){ r.tipo = preset; i = 1; }
     if (prop) r.proposta = prop;
+    /* 06/12: a data respondida nos botões do topo da página já vale como 2ª resposta */
+    if (quando && preset){ r.quando = quando; i = 2; }
     render();
     medir("funil_iniciado", { origem: origem });
+    if (r.quando){ vistos.quando = 1; medir("funil_resposta", { passo: "quando", valor: r.quando, origem: origem }); }
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open","");
   }
 
@@ -247,7 +269,7 @@
     if (/debutante/.test(org)) preset = "15anos";
     else if (/casamento/.test(org)) preset = "casamento";
     var prop = /-(diamante|soft)$/.test(org) ? org.split("-").pop() : null;
-    abrir(org, preset, prop);
+    abrir(org, preset, prop, a.dataset.quando || "");
   }, true);
 
   window.GardenFunil = { abrir: abrir, abrirWhatsApp: abrirWhatsApp, celular: celularOuApp };
