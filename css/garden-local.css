@@ -1,0 +1,12 @@
+/* 10/12/2026: páginas locais de SEO (salão de festas, casamento ao ar livre e 15 anos em Niterói).
+   Só o que as outras folhas não têm: grade de fotos com legenda, rotas e o cartão único de valor.
+   Cor e fonte são as do Garden. */
+.local-fotos{ display:grid; grid-template-columns:repeat(2,1fr); gap:.75rem; margin:0 0 .75rem; }
+@media (min-width:860px){ .local-fotos{ grid-template-columns:repeat(4,1fr); gap:1rem; } }
+.local-fotos figure{ margin:0; }
+.local-fotos img{ width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:var(--raio); }
+.local-fotos figcaption{ font-size:.85rem; color:var(--cinza); margin-top:.4rem; }
+.local-fotos__fonte{ font-size:.8rem; color:var(--cinza); margin:0; }
+.pacotes--um{ grid-template-columns:1fr; max-width:520px; }
+/* o texto do topo fica preso em cima: quando a fonte carrega, o bloco cresce para baixo e nada pula (CLS) */
+.hero--pagina .hero__texto{ align-self:start; }

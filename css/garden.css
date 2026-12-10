@@ -559,3 +559,16 @@ a{ color:var(--mata); }
 
 /* ── seleção de texto na cor da casa ────────────────────── */
 ::selection{ background:var(--folha); color:var(--mata-esc); }
+
+/* 10/12/2026: rodapé com endereço, WhatsApp e rota iguais em todas as páginas; links das páginas locais na início */
+.rodape__rota{ margin:.6rem 0 0; }
+.rodape__rota a{ color:var(--base); text-underline-offset:3px; }
+.local-links{ margin:1.75rem 0 0; font-size:.95rem; color:var(--cinza); }
+.local-links a{ color:var(--mata); font-weight:500; text-underline-offset:3px; }
+/* rotas de Niterói, São Gonçalo, Maricá e Rio no bloco Onde fica (todas as páginas) */
+.onde__rota-intro{ font-size:.95rem; color:var(--cinza); margin:0 0 .75rem; }
+.rotas{ list-style:none; margin:0 0 1.75rem; padding:0; display:grid; gap:.5rem; }
+.rotas a{ display:flex; justify-content:space-between; align-items:center; min-height:44px; padding:.55rem .9rem; border:1px solid var(--borda); border-radius:var(--raio); text-decoration:none; color:var(--mata); font-weight:500; background:#fff; }
+.rotas a::after{ content:"\2192"; color:var(--folha-esc); }
+.rotas a:hover{ border-color:var(--folha-esc); }
+.nota-google a{ color:inherit; text-underline-offset:3px; }
