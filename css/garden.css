@@ -572,3 +572,19 @@ a{ color:var(--mata); }
 .rotas a::after{ content:"\2192"; color:var(--folha-esc); }
 .rotas a:hover{ border-color:var(--folha-esc); }
 .nota-google a{ color:inherit; text-underline-offset:3px; }
+
+/* 10/12/2026: um site só. Menu com os caminhos por evento, migalha, atalhos e perguntas agrupadas, iguais em todas as páginas. */
+@media (min-width:1000px) and (max-width:1199px){ .topo__nav{ gap:1.15rem; } .topo__nav a{ font-size:.88rem; } }
+.topo__nav a{ white-space:nowrap; }
+.migalha{ background:var(--base); border-bottom:1px solid var(--borda); }
+.migalha ol{ list-style:none; margin:0; padding:.55rem 0; display:flex; flex-wrap:wrap; gap:.35rem; font-size:.82rem; color:var(--cinza); }
+.migalha li + li::before{ content:"\203A"; margin-right:.35rem; color:var(--folha-esc); }
+.migalha a{ color:var(--mata); text-underline-offset:3px; }
+.atalhos{ list-style:none; margin:1.5rem 0 0; padding:0; display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; font-size:.95rem; }
+.atalhos a{ display:inline-flex; align-items:center; min-height:44px; color:var(--mata); font-weight:500; text-underline-offset:3px; }
+.atalhos a::after{ content:"\2192"; margin-left:.4rem; color:var(--folha-esc); }
+.faq__grupo{ font-family:var(--display); font-size:1.45rem; font-weight:500; color:var(--mata); margin:2.25rem 0 .75rem; }
+.faq__grupo:first-child{ margin-top:0; }
+.faq details p a{ color:var(--mata); font-weight:500; text-underline-offset:3px; }
+/* no celular, o botão Agendar visita fica no topo ao lado do menu (só nas páginas com menu; a página do anúncio não muda) */
+@media (max-width:559px){ .menu-botao ~ .btn{ display:inline-flex; padding:.55rem .85rem; font-size:.85rem; } .topo__linha{ gap:.6rem; } }
