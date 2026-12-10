@@ -18,6 +18,7 @@ As originais deduplicadas (137 fotos) ficam em `../../_acervo-fotos/` — fora d
 | `espaco-fachada.webp` | A entrada iluminada, à noite | 1200×900 | `089.jpg` |
 | `logo-garden.png` | Logo — ainda PNG, trocar por SVG quando chegar | — | Carolina |
 | `ornamento-arvore.png` | Ornamento da árvore, usado no hero | — | derivado do logo |
+| `ornamento-arvore.webp` e `logo-garden-240.webp` | Mesmas imagens em webp, mais leves (10/12, SEO local); os PNG ficam | sem crédito | derivado |
 
 ## O que ficou registrado
 
