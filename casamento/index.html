@@ -4,20 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casamento em Niterói | Espaço Garden Eventos</title>
-<!-- 18/11/2026, pedido do Guilherme: "tem que ser a mesma página do site, não precisa ficar com outra página".
-     O casamento mora na /noivas-e-debutantes/, que mostra a versão de casamento. Esta só leva para lá,
-     com a origem do anúncio junto. O texto antigo desta página está no histórico do git. -->
-<link rel="canonical" href="https://espacogardeneventos.com.br/noivas-e-debutantes/">
+<!-- 10/12/2026: um site só. A página de casamento do site é /casamento-ao-ar-livre-niteroi/; esta só desvia, sem disputar busca
+     (noindex e canonical para lá). Quem chega com origem de anúncio (utm_ ou p=) continua indo para a página do anúncio,
+     /noivas-e-debutantes/?p=casamento, como desde 18/11. Decisão e volta: projects/senlux/garden/garden-google-20261206/SITE-COMO-UM-TODO-20261210.md -->
+<link rel="canonical" href="https://espacogardeneventos.com.br/casamento-ao-ar-livre-niteroi/">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0; url=/noivas-e-debutantes/?p=casamento">
 <script>
 (function(){
-  var q = location.search ? location.search.slice(1) + "&" : "";
-  location.replace("/noivas-e-debutantes/?" + q + "p=casamento" + location.hash);
+  var s = location.search;
+  if (/[?&](utm_[a-z]+|p|fbclid|gclid)=/.test(s)) {
+    location.replace("/noivas-e-debutantes/?" + s.slice(1) + "&p=casamento" + location.hash);
+  } else {
+    location.replace("/casamento-ao-ar-livre-niteroi/" + location.hash);
+  }
 })();
 </script>
+<meta http-equiv="refresh" content="0; url=/casamento-ao-ar-livre-niteroi/">
 </head>
 <body>
-<p><a href="/noivas-e-debutantes/?p=casamento">Casamento no Espaço Garden</a></p>
+<p><a href="/casamento-ao-ar-livre-niteroi/">Casamento no Espaço Garden</a></p>
 </body>
 </html>
