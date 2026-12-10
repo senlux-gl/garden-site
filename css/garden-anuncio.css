@@ -55,6 +55,9 @@
 .fx-barra--unica .btn{ flex:1; }
 .pacote{ cursor:default; }
 .chegada .chegada__botao{ margin-top:.2rem; }
+/* 10/12: data no topo; as outras respostas em link pequeno, com área de toque de 44 px */
+.chegada__outras{ margin:.55rem 0 0; font-size:.95rem; color:rgba(233,237,223,.8); }
+.chegada__outras a{ display:inline-block; min-height:44px; line-height:44px; padding:0 .15rem; color:#F3E6C2; text-decoration:underline; text-underline-offset:3px; }
 .chegada--v2 .minimo{ margin:.9rem 0 .6rem; }
 .minimo--claro{ margin-bottom:2rem; }
 
