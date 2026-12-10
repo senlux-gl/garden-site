@@ -7,7 +7,7 @@
   "use strict";
   /* 06/12: na prévia local nada vai para a Meta, o Google nem o painel */
   if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
-  var GA4 = "";                 /* G-XXXXXXX da propriedade do Garden */
+  var GA4 = "G-L4E7WECDWE";     /* GA4 do Garden, conta Espaço Garden Eventos (10/12) */
   var ADS = "AW-17529723931";   /* conta Google Ads do Garden 488-654-4893 */
   var ROTULO = { lead: "r7N9CIDDzrAdEJu46aZB", direto: "0hexCIPDzrAdEJu46aZB" };   /* "Garden · Funil concluído (WhatsApp)" e "Garden · WhatsApp direto (site)", criadas em 02/11/2026 */
   var PIXEL = "1099609106029176"; /* pixel "Garden · Site e funil", conta 936427345967738 */
