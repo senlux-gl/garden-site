@@ -67,7 +67,11 @@
         <li><b>Decoração.</b> Montada pela casa, com flores naturais.</li>
         <li><b>Festa.</b> Até o fim, com DJ, som e pista de LED.</li>
       </ul>
-      <a class="btn chegada__botao js-whats" href="#" data-origem="noivas-hero">Agendar visita <span class="chegada__seta" aria-hidden="true">&rarr;</span></a>
+      <!-- 10/12/2026: o 1º toque já responde a data (gosto de 09/12: escolha sugerida num botão grande, a alternativa num link pequeno).
+           Mesma origem "noivas-hero"; o funil abre direto nos convidados e mede FunilIniciado e FunilResp_quando como antes. -->
+      <p class="chegada__pergunta" id="chegada-quando">Para quando é o evento?</p>
+      <a class="btn chegada__botao js-whats" href="#" data-origem="noivas-hero" data-quando="2027" aria-describedby="chegada-quando">Em 2027 <span class="chegada__seta" aria-hidden="true">&rarr;</span></a>
+      <p class="chegada__outras"><a class="js-whats" href="#" data-origem="noivas-hero" data-quando="2028">Em 2028</a><span aria-hidden="true"> &middot; </span><a class="js-whats" href="#" data-origem="noivas-hero" data-quando="definindo">Ainda estou definindo</a></p>
       <p class="minimo"><strong>Eventos a partir de 100 convidados.</strong> Com menos, a gerência avalia caso a caso.</p>
     </div>
   </div>

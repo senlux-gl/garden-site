@@ -9,13 +9,16 @@
 (function(){
   "use strict";
   var NUM = "5521990782367";
-  /* 06/12/2026. true = como hoje: última tela pede nome e WhatsApp e grava no sistema.
+  /* 06/12/2026. CONTATO_NO_SITE true = última tela pede nome e WhatsApp e grava no sistema.
      false = teste B: o WhatsApp abre logo depois da última pergunta, sem pedir telefone (a Gabi já recebe o nome pela conversa). */
-  var CONTATO_NO_SITE = true;
   /* sistema do Garden; vazio = não grava e o funil segue como antes */
   var CADASTRO = "https://garden.senlux.com.br/v1/publico/cadastro-site";
   var doc = document;
   var pagina = (doc.body.dataset.pagina || "inicio");
+  /* 10/12/2026: teste B ligado só na página do anúncio (/noivas-e-debutantes/). Desde 01/12 a tela de nome e
+     WhatsApp derrubou o toque final de 59% para 37% e as conversas do anúncio de 6,8 para 3,4 a cada 100 visitas.
+     Home, corporativo e portfólio seguem pedindo nome e WhatsApp. Voltar: trocar a linha abaixo por "= true". */
+  var CONTATO_NO_SITE = pagina !== "noivas-e-debutantes";
 
   var T = {
     tipo: { q:"Qual é o seu evento?", ops:[
@@ -231,6 +234,12 @@
       grade.appendChild(b);
     });
     corpo.appendChild(grade);
+    /* 10/12: sem a tela de contato, a última pergunta avisa que o próximo toque abre o WhatsApp */
+    if (!CONTATO_NO_SITE && i === seq.length - 1 && r.tipo !== "empresa"){
+      var dica = doc.createElement("p"); dica.className = "funil__dica";
+      dica.textContent = "Em seguida abrimos o WhatsApp, com horários para a sua visita.";
+      corpo.appendChild(dica);
+    }
     var primeiro = grade.querySelector("button"); if (primeiro) setTimeout(function(){ primeiro.focus(); }, 50);
   }
 
