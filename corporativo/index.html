@@ -18,7 +18,7 @@
 <link rel="icon" href="/img/favicon-garden.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js";</script>
 <link rel="stylesheet" href="/css/garden.css">
 <link rel="stylesheet" href="/css/garden-v2.css">
@@ -58,7 +58,7 @@
 
   <section class="hero hero--pagina">
     <div class="hero__foto" data-fx-slides="/img/espaco-buffet.webp,/img/espaco-salao-casamento.webp,/img/espaco-jardim.webp,/img/espaco-fachada.webp">
-      <img src="/img/espaco-buffet.webp" alt="Mesa posta com flores e taças no salão do Espaço Garden" width="1280" height="720" fetchpriority="high">
+      <img src="/img/espaco-buffet.webp" srcset="/img/espaco-buffet-800.webp 800w, /img/espaco-buffet.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Mesa posta com flores e taças no salão do Espaço Garden" width="1280" height="720" fetchpriority="high">
     </div>
     <img class="hero__ornamento" loading="lazy" src="/img/ornamento-arvore.webp" alt="" aria-hidden="true" width="820" height="637">
     <div class="hero__texto wrap">
@@ -68,13 +68,11 @@
         <span class="linha"><span style="--atraso:260ms">O evento da empresa,</span></span>
         <span class="linha"><span style="--atraso:390ms">com <em>um fornecedor só.</em></span></span>
       </h1>
-      <p class="hero__linha" data-reveal style="--atraso:620ms">Espaço, café da manhã, café da tarde e a assessoria completa do Garden na mesma proposta. O RH fala com um responsável e recebe o evento pronto.</p>
+      <p class="hero__linha" data-reveal style="--atraso:620ms">O Garden reúne espaço, café da manhã, café da tarde e assessoria completa numa proposta só. O RH fala com um responsável da casa e recebe o evento pronto.</p>
       <div class="hero__acoes" data-reveal style="--atraso:760ms">
         <a class="btn js-whats" href="#" data-origem="corporativo-hero">Pedir proposta para a empresa</a>
         <a class="btn btn--vazado" href="#depoimento">Ver quem já fez</a>
       </div>
-      <ul class="fx-confia" data-reveal style="--atraso:860ms"><li>Café da manhã e café da tarde</li><li>Assessoria completa do Garden</li><li>Visita técnica antes de fechar</li></ul>
-      <p class="hero__nota" data-reveal style="--atraso:940ms">Eventos corporativos a partir de R$&nbsp;19 mil para 50 pessoas.</p>
     </div>
   </section>
 
@@ -83,14 +81,12 @@
       <div data-reveal>
         <p class="sobrancelha">O problema de sempre</p>
         <h2>Evento de empresa costuma dar trabalho em cinco lugares diferentes.</h2>
-        <p class="secao__intro">Espaço de um lado, buffet do outro, som com um terceiro, decoração com mais um. Cada orçamento chega num formato, e quem organiza responde por tudo no dia.</p>
+        <p class="secao__intro">Espaço de um lado, buffet do outro, som com um terceiro, decoração com mais um. Cada orçamento chega num formato diferente, e quem organiza responde por tudo no dia do evento.</p>
       </div>
       <ul class="compara" data-reveal style="--atraso:140ms">
-        <li class="compara__nao">Cotar espaço, buffet, bebida, som e decoração separados</li>
-        <li class="compara__nao">Cinco contatos para coordenar no dia</li>
+        <li class="compara__nao">Cotar espaço, buffet, bebida, som e decoração separados, com cinco contatos no dia</li>
         <li class="compara__nao">Risco de faltar luz, vaga ou ar-condicionado</li>
-        <li class="compara__sim">Uma proposta fechada com tudo incluído</li>
-        <li class="compara__sim">Um responsável da casa do início ao fim</li>
+        <li class="compara__sim">Uma proposta fechada, com um responsável da casa do início ao fim</li>
         <li class="compara__sim">Gerador, salão climatizado e mais de 70 vagas próprias</li>
       </ul>
     </div>
@@ -117,18 +113,15 @@
   <section class="secao secao--claro" id="estrutura">
     <div class="wrap">
       <p class="sobrancelha" data-reveal>Estrutura</p>
-      <h2 data-reveal style="--atraso:80ms">O que a empresa recebe pronto.</h2>
+      <h2 data-reveal style="--atraso:80ms">O que a empresa recebe pronto, numa proposta só.</h2>
       <div class="ficha" data-reveal style="--atraso:160ms">
         <dl>
           <div><dt>Investimento</dt><dd>A partir de R$&nbsp;19 mil para 50 pessoas, com café da manhã, café da tarde e assessoria completa do Garden</dd></div>
-          <div><dt>Público</dt><dd>A partir de 50 pessoas</dd></div>
-          <div><dt>Gastronomia</dt><dd>Café da manhã e café da tarde inclusos, feitos pelo buffet próprio da casa. Outras refeições ou festa à noite entram na proposta</dd></div>
+          <div><dt>Gastronomia</dt><dd>Café da manhã e café da tarde feitos pelo buffet próprio da casa</dd></div>
           <div><dt>Assessoria</dt><dd>Equipe do Garden conduzindo o evento do início ao fim</dd></div>
-          <div><dt>Ambiente</dt><dd>Salão climatizado, jardim e área externa</dd></div>
+          <div><dt>Ambiente</dt><dd>Salão climatizado e jardim, com gerador próprio: o evento não depende da rede elétrica</dd></div>
           <div><dt>Som e luz</dt><dd>DJ, som e iluminação profissional</dd></div>
-          <div><dt>Decoração</dt><dd>Personalizada, com flores naturais e mobiliário</dd></div>
-          <div><dt>Segurança</dt><dd>Gerador próprio: o evento não depende da rede elétrica</dd></div>
-          <div><dt>Acesso</dt><dd>Estacionamento próprio, mais de 70 vagas, em Pendotiba</dd></div>
+          <div><dt>Acesso</dt><dd>Estacionamento próprio, com mais de 70 vagas, em Pendotiba</dd></div>
         </dl>
       </div>
     </div>
@@ -137,14 +130,12 @@
   <section class="secao" id="formatos">
     <div class="wrap">
       <p class="sobrancelha" data-reveal>Formatos</p>
-      <h2 data-reveal style="--atraso:80ms">Para que as empresas usam o Garden.</h2>
+      <h2 data-reveal style="--atraso:80ms">Dois usos que a empresa mais procura.</h2>
       <div class="formatos">
-        <article data-reveal><h3>Confraternização de fim de ano</h3><p>A equipe toda reunida, com jantar, música e pista. O momento de agradecer o ano.</p></article>
-        <article data-reveal style="--atraso:110ms"><h3>Festa de aniversário da empresa</h3><p>Celebrar uma data da marca com colaboradores, parceiros e clientes.</p></article>
-        <article data-reveal style="--atraso:220ms"><h3>Imersão e treinamento</h3><p>Um ou mais dias de conteúdo e dinâmicas com a equipe, com refeições servidas pela casa.</p></article>
-        <article data-reveal style="--atraso:330ms"><h3>Evento com clientes e parceiros</h3><p>Um jantar ou recepção em ambiente que representa bem a empresa.</p></article>
+        <article data-reveal><h3>Confraternização de fim de ano</h3><p>A equipe toda reunida num só lugar, com jantar, música e pista, para fechar o ano sem ninguém precisar organizar nada.</p></article>
+        <article data-reveal style="--atraso:110ms"><h3>Imersão e treinamento</h3><p>Dois dias de conteúdo e dinâmicas com a equipe, como a imersão da Bendita, com a casa cuidando de tudo ao redor.</p></article>
       </div>
-      <p class="secao__intro" data-reveal>Outro formato em mente? Conte o objetivo do evento e montamos a proposta.</p>
+      <p class="secao__intro" data-reveal>Tem outro formato em mente? Conte o objetivo do evento e a gerência monta a proposta com você.</p>
     </div>
   </section>
 
@@ -156,22 +147,22 @@
         <li data-reveal style="--atraso:0ms">
           <span class="passos__n">1</span>
           <h3>Envie os dados do evento</h3>
-          <p>Empresa, objetivo, data ou mês desejado e número de pessoas. Pelo WhatsApp, a qualquer hora.</p>
+          <p>Mande pelo WhatsApp, a qualquer hora, o nome da empresa, o objetivo, a data ou o mês desejado e o número de pessoas.</p>
         </li>
         <li data-reveal style="--atraso:110ms">
           <span class="passos__n">2</span>
           <h3>Visita técnica</h3>
-          <p>Terça a sábado, das 10h às 17h30. Quem organiza conhece o salão, o jardim e a logística.</p>
+          <p>De terça a sábado, das 10h às 17h30, com hora marcada. Quem organiza conhece o salão, o jardim e a logística antes de decidir.</p>
         </li>
         <li data-reveal style="--atraso:220ms">
           <span class="passos__n">3</span>
           <h3>Proposta fechada</h3>
-          <p>A gerência envia a proposta com tudo incluído para aprovação interna.</p>
+          <p>A gerência envia a proposta com tudo incluído, pronta para a aprovação interna da empresa.</p>
         </li>
         <li data-reveal style="--atraso:330ms">
           <span class="passos__n">4</span>
           <h3>Data reservada</h3>
-          <p>Com o sinal, a data é da empresa. A equipe da casa cuida da execução.</p>
+          <p>Com o sinal, a data fica reservada para a empresa, e a equipe da casa cuida de toda a execução.</p>
         </li>
       </ol>
     </div>
@@ -180,27 +171,19 @@
   <section class="secao secao--claro" id="duvidas">
     <div class="wrap wrap--estreito">
       <p class="sobrancelha" data-reveal>Perguntas frequentes</p>
-      <h2 data-reveal style="--atraso:80ms">O que o RH costuma perguntar.</h2>
+      <h2 data-reveal style="--atraso:80ms">Três perguntas que o RH costuma fazer.</h2>
       <div class="faq" data-reveal style="--atraso:160ms">
         <details>
-          <summary>Qual o número mínimo de pessoas?</summary>
-          <p>Cinquenta pessoas, com investimento a partir de R$ 19 mil.</p>
-        </details>
-        <details>
           <summary>Vocês alugam só o espaço?</summary>
-          <p>Não. Trabalhamos com proposta completa: buffet, decoração, estrutura e equipe. É isso que tira o trabalho de quem organiza.</p>
+          <p>Não. Trabalhamos só com proposta completa, com buffet, decoração, estrutura e equipe, e é isso que tira o trabalho de quem organiza.</p>
         </details>
         <details>
           <summary>Quanto custa um evento corporativo?</summary>
-          <p>A partir de R$ 19 mil para 50 pessoas, com café da manhã, café da tarde e assessoria completa do Garden. O valor final depende do número de pessoas, da data e do formato. Envie esses três dados e a gerência retorna com a proposta.</p>
+          <p>A partir de R$ 19 mil para 50 pessoas, com café da manhã, café da tarde e assessoria completa. O valor final depende do número de pessoas, da data e do formato: envie esses três dados e a gerência retorna com a proposta.</p>
         </details>
         <details>
           <summary>Dá para conhecer antes de fechar?</summary>
-          <p>Sim. A visita é de terça a sábado, das 10h às 17h30, com hora marcada.</p>
-        </details>
-        <details>
-          <summary>O espaço tem estacionamento?</summary>
-          <p>Sim, próprio, com mais de 70 vagas.</p>
+          <p>Sim. A visita técnica é de terça a sábado, das 10h às 17h30, com hora marcada, e você conhece o salão e o jardim antes de fechar.</p>
         </details>
       </div>
     </div>
@@ -235,32 +218,10 @@
     </div>
   </section>
 
-  <section class="secao secao--claro" id="outras">
-    <div class="wrap">
-      <p class="sobrancelha" data-reveal>Também fazemos</p>
-      <h2 data-reveal style="--atraso:80ms">O evento inteiro num lugar só.</h2>
-      <div class="caminhos">
-        <a class="caminho" href="/casamento-ao-ar-livre-niteroi/" data-reveal style="--atraso:0ms">
-          <img src="/img/espaco-cerimonia-externa.webp" alt="Arco de flores brancas do altar no jardim do Garden, entre a mata" loading="lazy" width="1200" height="900">
-          <span class="caminho__txt"><small>Para noivos</small><strong>Casamento ao ar livre em Niterói</strong><em>Ver a página</em></span>
-        </a>
-        <a class="caminho" href="/festa-de-15-anos-niteroi/" data-reveal style="--atraso:120ms">
-          <img src="/img/real-bolo-doces.webp" alt="Mesa de bolo e doces com arranjos de flores e cortina de luzes" loading="lazy" width="1000" height="573">
-          <span class="caminho__txt"><small>Para debutantes</small><strong>Festa de 15 anos em Niterói</strong><em>Ver a página</em></span>
-        </a>
-        <a class="caminho" href="/salao-de-festas-niteroi/" data-reveal style="--atraso:240ms">
-          <img src="/img/espaco-salao-casamento.webp" alt="Salão do Garden montado à noite, com árvores de flores brancas, lustres e lounge" loading="lazy" width="1200" height="900">
-          <span class="caminho__txt"><small>Salão e jardim</small><strong>Salão de festas em Niterói</strong><em>Ver a página</em></span>
-        </a>
-      </div>
-      <ul class="atalhos"><li><a href="/salao-de-festas-niteroi/">Veja o espaço: salão e jardim</a></li><li><a href="/portfolio/">Fotos reais do espaço</a></li><li><a href="/perguntas-e-como-chegar/">Perguntas frequentes e como chegar</a></li><li><a href="/noivas-e-debutantes/">Propostas e valores</a></li></ul>
-    </div>
-  </section>
-
   <section class="fechamento">
     <div class="wrap wrap--estreito">
       <h2 data-reveal>Receba a proposta do evento da sua empresa.</h2>
-      <p data-reveal style="--atraso:100ms">Mande empresa, data e número de pessoas. A gerência retorna com a proposta completa.</p>
+      <p data-reveal style="--atraso:100ms">Mande o nome da empresa, a data e o número de pessoas, e a gerência retorna com a proposta completa.</p>
       <a class="btn btn--grande js-whats" data-reveal style="--atraso:200ms" href="#" data-origem="corporativo-fechamento">Pedir proposta</a>
       <p class="fechamento__nota" data-reveal style="--atraso:300ms">Visita técnica de terça a sábado, 10h às 17h30</p>
     </div>

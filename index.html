@@ -19,7 +19,7 @@
 <link rel="icon" href="/img/favicon-garden.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.className+=" js";</script>
 <link rel="stylesheet" href="/css/garden.css">
 <link rel="stylesheet" href="/css/garden-v2.css">
@@ -55,7 +55,7 @@
 
   <section class="hero hero--pagina">
     <div class="hero__foto" data-fx-slides="/img/hero.webp,/img/espaco-salao-festa.webp,/img/espaco-cascata.webp,/img/espaco-fachada.webp">
-      <img src="/img/hero.webp" alt="Cerimônia montada no jardim do Espaço Garden, debaixo dos bambus" width="1280" height="720" fetchpriority="high">
+      <img src="/img/hero.webp" srcset="/img/hero-800.webp 800w, /img/hero.webp 1200w" sizes="(min-width:900px) 50vw, 100vw" alt="Cerimônia montada no jardim do Espaço Garden, debaixo dos bambus" width="1280" height="720" fetchpriority="high">
     </div>
     <img class="hero__ornamento" loading="lazy" src="/img/ornamento-arvore.webp" alt="" aria-hidden="true" width="820" height="637">
     <div class="hero__texto wrap">
@@ -65,13 +65,11 @@
         <span class="linha"><span style="--atraso:260ms">Casamento, 15 anos ou empresa:</span></span>
         <span class="linha"><span style="--atraso:390ms">o evento inteiro <em>num lugar só.</em></span></span>
       </h1>
-      <p class="hero__linha" data-reveal style="--atraso:620ms">Jardim para a cerimônia, salão climatizado, buffet e decoração da casa. Você escolhe a data; o Garden cuida de todo o resto.</p>
+      <p class="hero__linha" data-reveal style="--atraso:620ms">Em Pendotiba, o Garden reúne o jardim, o salão, o buffet e a decoração da casa. Você traz a data e a ideia do seu evento, e nós cuidamos de todo o resto.</p>
       <div class="hero__acoes" data-reveal style="--atraso:760ms">
         <a class="btn js-whats" href="#" data-origem="home-hero">Agendar minha visita</a>
         <a class="btn btn--vazado" href="#caminhos">Escolher o meu evento</a>
       </div>
-      <ul class="fx-confia" data-reveal style="--atraso:860ms"><li>Buffet e decoração da casa</li><li>Gerador próprio</li><li>Mais de 70 vagas</li></ul>
-      <p class="hero__nota" data-reveal style="--atraso:940ms">Visitas de terça a sábado, das 10h às 17h30, com hora marcada.</p>
     </div>
   </section>
 
@@ -87,22 +85,22 @@
   <section class="secao" id="caminhos">
     <div class="wrap">
       <p class="sobrancelha" data-reveal>Qual é o seu evento?</p>
-      <h2 data-reveal style="--atraso:80ms">Escolha o caminho e veja só o que importa para você.</h2>
+      <h2 data-reveal style="--atraso:80ms">Escolha o seu caminho e veja só o que importa para o seu evento.</h2>
       <div class="caminhos">
         <a class="caminho" href="/casamento-ao-ar-livre-niteroi/" data-reveal style="--atraso:0ms">
-          <img src="/img/espaco-cerimonia-externa.webp" alt="Arco de flores brancas do altar no jardim do Garden, entre a mata" loading="lazy" width="1200" height="900">
-          <span class="caminho__txt"><small>Para noivos</small><strong>Casamento ao ar livre em Niterói</strong><em>Ver a página</em></span>
+          <img src="/img/espaco-cerimonia-externa.webp" srcset="/img/espaco-cerimonia-externa-800.webp 800w, /img/espaco-cerimonia-externa.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Arco de flores brancas do altar no jardim do Garden, entre a mata" loading="lazy" width="1200" height="900">
+          <span class="caminho__txt"><small>Para noivos</small><strong>Cerimônia no jardim, entre os bambus, e a festa no salão, tudo no mesmo lugar</strong><em>Ver casamento</em></span>
         </a>
         <a class="caminho" href="/festa-de-15-anos-niteroi/" data-reveal style="--atraso:120ms">
-          <img src="/img/real-bolo-doces.webp" alt="Mesa de bolo e doces com arranjos de flores e cortina de luzes" loading="lazy" width="1000" height="573">
-          <span class="caminho__txt"><small>Para debutantes</small><strong>Festa de 15 anos em Niterói</strong><em>Ver a página</em></span>
+          <img src="/img/real-bolo-doces.webp" srcset="/img/real-bolo-doces-800.webp 800w, /img/real-bolo-doces.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Mesa de bolo e doces com arranjos de flores e cortina de luzes" loading="lazy" width="1000" height="573">
+          <span class="caminho__txt"><small>Para debutantes</small><strong>A festa de 15 anos com buffet, decoração e pista de LED da casa</strong><em>Ver 15 anos</em></span>
         </a>
         <a class="caminho" href="/corporativo/" data-reveal style="--atraso:240ms">
-          <img src="/img/espaco-buffet.webp" alt="Mesa posta com flores e taças no salão do Garden" loading="lazy" width="1200" height="900">
-          <span class="caminho__txt"><small>Para empresas</small><strong>Evento da empresa, a partir de R$&nbsp;19 mil para 50 pessoas</strong><em>Ver a página</em></span>
+          <img src="/img/espaco-buffet.webp" srcset="/img/espaco-buffet-800.webp 800w, /img/espaco-buffet.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Mesa posta com flores e taças no salão do Garden" loading="lazy" width="1200" height="900">
+          <span class="caminho__txt"><small>Para empresas</small><strong>Espaço, café e assessoria completa numa proposta só, a partir de R$&nbsp;19 mil para 50 pessoas</strong><em>Ver empresas</em></span>
         </a>
       </div>
-      <ul class="atalhos"><li><a href="/salao-de-festas-niteroi/">Veja o espaço: salão e jardim</a></li><li><a href="/portfolio/">Fotos reais do espaço</a></li><li><a href="/perguntas-e-como-chegar/">Perguntas frequentes e como chegar</a></li><li><a href="/noivas-e-debutantes/">Propostas e valores</a></li></ul>
+      <ul class="atalhos"><li><a href="/noivas-e-debutantes/">Propostas e valores</a></li><li><a href="/perguntas-e-como-chegar/">Perguntas e como chegar</a></li></ul>
     </div>
   </section>
 
@@ -110,10 +108,9 @@
     <div class="wrap">
       <p class="sobrancelha" data-reveal>O espaço</p>
       <h2 data-reveal style="--atraso:80ms">Um lugar que já vem pronto para receber.</h2>
-      <p class="secao__intro" data-reveal style="--atraso:160ms">O Garden não é um salão vazio que você aluga e precisa preencher. O buffet é da casa, a decoração é feita aqui e o jardim é nosso. Trabalhamos só com proposta completa.</p>
+      <p class="secao__intro" data-reveal style="--atraso:160ms">O Garden não é um salão vazio para você preencher. O buffet é da casa, a decoração com flores naturais é feita aqui e o jardim é nosso. Por isso trabalhamos só com proposta completa, e você não precisa contratar cada item separado.</p>
       <ul class="chips" data-reveal aria-label="O que o espaço tem">
-        <li>Buffet próprio</li><li>Jardim e paisagismo</li><li>Cerimônia ao ar livre ou interna</li><li>Cascata e chafariz</li>
-        <li>Salão climatizado</li><li>Gerador próprio</li><li>Estacionamento próprio</li><li>Decoração com flores naturais</li><li>DJ, som e iluminação</li>
+        <li>Buffet próprio</li><li>Decoração com flores naturais</li><li>Mobiliário</li><li>DJ, som e iluminação</li>
       </ul>
     </div>
   </section>
@@ -128,13 +125,13 @@
       </div>
       <div class="passeio__janela">
         <ul class="passeio__trilho">
-          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-fachada.webp" alt="Entrada do Espaço Garden iluminada à noite" loading="lazy" width="1200" height="900"></div><figcaption><small>01</small>A chegada</figcaption></figure></li>
-          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-jardim.webp" alt="Bancos e passadeira debaixo dos bambus" loading="lazy" width="1200" height="900"></div><figcaption><small>02</small>O jardim</figcaption></figure></li>
-          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-cerimonia-externa.webp" alt="Portal de flores do altar ao ar livre" loading="lazy" width="1200" height="900"></div><figcaption><small>03</small>Cerimônia ao ar livre</figcaption></figure></li>
-          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-cascata.webp" alt="Cascata e espelho d'água" loading="lazy" width="1200" height="900"></div><figcaption><small>04</small>Cascata e espelho d'água</figcaption></figure></li>
-          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-salao-casamento.webp" alt="Salão montado para casamento com árvores brancas" loading="lazy" width="1200" height="900"></div><figcaption><small>05</small>O salão climatizado</figcaption></figure></li>
+          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-fachada.webp" srcset="/img/espaco-fachada-800.webp 800w, /img/espaco-fachada.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Entrada do Espaço Garden iluminada à noite" loading="lazy" width="1200" height="900"></div><figcaption><small>01</small>A chegada</figcaption></figure></li>
+          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-jardim.webp" srcset="/img/espaco-jardim-800.webp 800w, /img/espaco-jardim.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Bancos e passadeira debaixo dos bambus" loading="lazy" width="1200" height="900"></div><figcaption><small>02</small>O jardim</figcaption></figure></li>
+          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-cerimonia-externa.webp" srcset="/img/espaco-cerimonia-externa-800.webp 800w, /img/espaco-cerimonia-externa.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Portal de flores do altar ao ar livre" loading="lazy" width="1200" height="900"></div><figcaption><small>03</small>Cerimônia ao ar livre</figcaption></figure></li>
+          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-cascata.webp" srcset="/img/espaco-cascata-800.webp 800w, /img/espaco-cascata.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Cascata e espelho d'água" loading="lazy" width="1200" height="900"></div><figcaption><small>04</small>Cascata e espelho d'água</figcaption></figure></li>
+          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-salao-casamento.webp" srcset="/img/espaco-salao-casamento-800.webp 800w, /img/espaco-salao-casamento.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Salão montado para casamento com árvores brancas" loading="lazy" width="1200" height="900"></div><figcaption><small>05</small>O salão climatizado</figcaption></figure></li>
           <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-mesa-imperial.webp" alt="Mesa imperial posta à noite" loading="lazy" width="854" height="640"></div><figcaption><small>06</small>O jantar</figcaption></figure></li>
-          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-pista-telao.webp" alt="Pista de LED e telão de LED no salão" loading="lazy" width="1280" height="720" style="object-position:62% 50%"></div><figcaption><small>07</small>A pista</figcaption></figure></li>
+          <li class="passeio__foto"><figure><div class="passeio__moldura"><img src="/img/espaco-pista-telao.webp" srcset="/img/espaco-pista-telao-800.webp 800w, /img/espaco-pista-telao.webp 1000w" sizes="(min-width:900px) 50vw, 100vw" alt="Pista de LED e telão de LED no salão" loading="lazy" width="1280" height="720" style="object-position:62% 50%"></div><figcaption><small>07</small>A pista</figcaption></figure></li>
         </ul>
       </div>
     </div>
@@ -143,27 +140,27 @@
   <section class="secao" id="como-funciona">
     <div class="wrap">
       <p class="sobrancelha" data-reveal>Como funciona</p>
-      <h2 data-reveal style="--atraso:80ms">Do primeiro &ldquo;oi&rdquo; até a data reservada.</h2>
+      <h2 data-reveal style="--atraso:80ms">Do primeiro &ldquo;oi&rdquo; até a data reservada, sem pressa.</h2>
       <ol class="passos">
         <li data-reveal style="--atraso:0ms">
           <span class="passos__n">1</span>
           <h3>Você conta o que está planejando</h3>
-          <p>Tipo de evento, a data que tem em mente e quantos convidados. Com isso já dá para dizer se a data está livre e qual proposta faz sentido.</p>
+          <p>O tipo de evento, a data que tem em mente e quantos convidados. Com isso, a equipe entende o seu caso e indica a proposta que faz sentido para você.</p>
         </li>
         <li data-reveal style="--atraso:110ms">
           <span class="passos__n">2</span>
           <h3>Marcamos a visita</h3>
-          <p>De terça a sábado, das 10h às 17h30. Uma hora, com hora marcada, para ver o salão, o jardim e conversar com a gerência sem pressa.</p>
+          <p>De terça a sábado, das 10h às 17h30, com hora marcada. Em uma hora você conhece o salão e o jardim e conversa com a gerência com calma.</p>
         </li>
         <li data-reveal style="--atraso:220ms">
           <span class="passos__n">3</span>
           <h3>A degustação</h3>
-          <p>Não acontece no mesmo dia da visita. A gerência apresenta como funciona quando você estiver aqui, e a gente marca.</p>
+          <p>Fica para outro dia, depois da visita. A gerência apresenta como funciona com mais calma, e a gente marca com você.</p>
         </li>
         <li data-reveal style="--atraso:330ms">
           <span class="passos__n">4</span>
           <h3>A data fica sua</h3>
-          <p>Um sinal a partir de 10% reserva o dia. O restante você parcela por mês, até 30 dias antes do evento.</p>
+          <p>Um sinal a partir de 10% reserva o dia. O restante é parcelado por mês, até 30 dias antes do evento.</p>
         </li>
       </ol>
     </div>
@@ -200,14 +197,14 @@
 
   <section class="janela" aria-label="O jardim do Espaço Garden">
     <div class="janela__palco">
-      <div class="janela__moldura"><img src="/img/hero.webp" alt="Cerimônia montada no bambuzal, vista do corredor" loading="lazy" width="1200" height="900"></div>
+      <div class="janela__moldura"><img src="/img/hero.webp" srcset="/img/hero-800.webp 800w, /img/hero.webp 1200w" sizes="(min-width:900px) 50vw, 100vw" alt="Cerimônia montada no bambuzal, vista do corredor" loading="lazy" width="1200" height="900"></div>
     </div>
   </section>
 
   <section class="fechamento">
     <div class="wrap wrap--estreito">
       <h2 data-reveal>Venha ver o jardim.</h2>
-      <p data-reveal style="--atraso:100ms">É difícil escolher um lugar por foto. Marque uma hora, ande pelo espaço e veja se o seu evento cabe aqui, sem compromisso.</p>
+      <p data-reveal style="--atraso:100ms">É difícil escolher um lugar só por foto. Marque uma hora, caminhe pelo jardim e pelo salão e imagine o seu evento aqui, com calma e sem compromisso.</p>
       <a class="btn btn--grande js-whats" data-reveal style="--atraso:200ms" href="#" data-origem="home-fechamento">Agendar minha visita</a>
       <p class="fechamento__nota" data-reveal style="--atraso:300ms">Terça a sábado, 10h às 17h30</p>
     </div>
