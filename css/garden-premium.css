@@ -117,3 +117,4 @@
 @media (hover:none){
   .pm-cursor{ display:none; }
 }
+@media (max-width:760px){ .hero__ornamento{ display:none !important; } }

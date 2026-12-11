@@ -24,10 +24,11 @@
     if (foto && lista.length > 1 && !calmo){
       var slides = lista.map(function(src, i){
         var im = doc.createElement("img"); im.className = "fx-slide"; im.alt = ""; im.setAttribute("aria-hidden","true");
-        im.decoding = "async"; if (i > 0) im.loading = "lazy"; im.src = src; foto.appendChild(im); return im;
+        im.decoding = "async"; if (i > 0){ im.loading = "lazy"; im.setAttribute("data-fx-src", src); } else im.src = src; foto.appendChild(im); return im;
       });
       var atual = 0;
       setTimeout(function(){
+        slides.forEach(function(im){ var d = im.getAttribute("data-fx-src"); if (d){ im.src = d; im.removeAttribute("data-fx-src"); } });
         foto.classList.add("fx-trocando"); slides[0].classList.add("is-ativa");
         setInterval(function(){
           if (doc.hidden) return;

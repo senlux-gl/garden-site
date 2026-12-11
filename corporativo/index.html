@@ -15,10 +15,10 @@
 <meta property="og:image:alt" content="Mesa posta com flores e taças no salão do Espaço Garden">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/img/logo-garden.png" type="image/png">
+<link rel="icon" href="/img/favicon-garden.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <script>document.documentElement.className+=" js";</script>
 <link rel="stylesheet" href="/css/garden.css">
 <link rel="stylesheet" href="/css/garden-v2.css">
@@ -60,7 +60,7 @@
     <div class="hero__foto" data-fx-slides="/img/espaco-buffet.webp,/img/espaco-salao-casamento.webp,/img/espaco-jardim.webp,/img/espaco-fachada.webp">
       <img src="/img/espaco-buffet.webp" alt="Mesa posta com flores e taças no salão do Espaço Garden" width="1280" height="720" fetchpriority="high">
     </div>
-    <img class="hero__ornamento" src="/img/ornamento-arvore.webp" alt="" aria-hidden="true" width="820" height="637">
+    <img class="hero__ornamento" loading="lazy" src="/img/ornamento-arvore.webp" alt="" aria-hidden="true" width="820" height="637">
     <div class="hero__texto wrap">
       <p class="fx-selo" data-reveal style="--atraso:60ms"><i></i>A partir de R$&nbsp;19 mil &middot; 50 pessoas</p>
       <p class="sobrancelha" data-reveal style="--atraso:120ms">Para empresas &middot; Niterói</p>
@@ -296,11 +296,7 @@
 <script src="/js/garden-fx.js"></script>
 <script src="/js/garden-medicao.js"></script>
 <script src="/js/garden-funil.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" integrity="sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" integrity="sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j" crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js" integrity="sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs" crossorigin="anonymous"></script>
-<script defer src="/js/garden-movimento.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" integrity="sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8" crossorigin="anonymous"></script>
-<script defer src="/js/garden-premium.js"></script>
+<script>(function(){var d=document,L=[["https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js","sha384-3vCAhD+a3BOliP3QqjQINn6ZWiZxoqu0WFxX5ZQZgqekDZuSb1mJBrrLMmu94H8f"],["https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js","sha384-H2WL1iy/jKQQ7MTHU2hskZKNHTYWWD/KgKE1vCNnaWY8An2ESTh23KN/fTp8XS3j"],["https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js","sha384-e98MX/fxZrUXA/6T+aCptryLfHgR2FpEmWxDbbPloHT0Qg79dEXKdLJ/iwD2lzxs"],["/js/garden-movimento.js",""],["https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js","sha384-eD5ubmuCcvTdCADWuSchJYE7wcj2nzNr0itbrh6w/KJyBiltSZ8w3VFRBSWu5YQ8"]];function c(a){var e=d.createElement("script");e.src=a[0];if(a[1]){e.integrity=a[1];e.crossOrigin="anonymous"}e.async=false;d.body.appendChild(e)}if(matchMedia("(min-width:900px) and (prefers-reduced-motion: no-preference)").matches)L.forEach(c);c(["/js/garden-premium.js",""])})();</script>
+
 </body>
 </html>
