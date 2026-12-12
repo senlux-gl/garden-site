@@ -172,7 +172,7 @@ def celular_ponta_a_ponta(b, porta, ia):
         assert len(s.cadastros) == 1, s.cadastros
         c = s.cadastros[0]
         assert c["nome"] == "Mariana Teste" and c["celular"] == CEL_DIG and c["evento"] == "casamento"
-        assert c["quando"] == "2027" and c["pessoas"] == "100a150" and c["origem"] == "ia-home-hero", c
+        assert c["quando"] == "2027" and c["pessoas"] == "100a150" and c["origem"] == "home-hero", c
         # evento do pedido só uma vez
         assert ev.count('"generate_lead"') == 1, "generate_lead repetido"
         s.page.click(".gia__abrirwa")

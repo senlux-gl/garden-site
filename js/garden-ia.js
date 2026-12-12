@@ -6,7 +6,7 @@
    Nome, telefone e texto da conversa nunca vão para o Google nem para a Meta; o cadastro vai para o sistema do Garden. */
 (function(){
   "use strict";
-  var URL_IA = "";                       /* vazio = desligado */
+  var URL_IA = "https://n8n.janotattec.com.br/webhook/garden-site-chat";   /* vazio = desligado; ligado 12/12 */
   var cfg = window.GARDEN_IA || {};
   if (typeof cfg.url === "string") URL_IA = cfg.url;
   var doc = document;
@@ -240,7 +240,7 @@
     if (/^(localhost|127\.|\[::1\])/.test(location.hostname) && !cfg.gravarLocal) return;
     var o = {}; try { o = JSON.parse(sessionStorage.getItem("garden_origem") || "{}"); } catch(e){}
     var corpo = JSON.stringify({ nome: d.nome, celular: cel, evento: d.tipo, quando: d.quando, pessoas: d.convidados,
-      proposta: "", formato: "", origem: "ia-" + origem, etiqueta: (marca() || "").replace(/^-/, ""),
+      proposta: "", formato: "", origem: origem, etiqueta: (marca() || "").replace(/^-/, ""),
       fonte: o.fonte || "", campanha: o.campanha || "", pagina: location.pathname });
     try { fetch(CADASTRO, { method: "POST", mode: "cors", keepalive: true, credentials: "omit",
       headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo }).catch(function(){}); } catch(e){}
