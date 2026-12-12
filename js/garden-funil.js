@@ -110,16 +110,82 @@
     if (n.length <= 10) return "(" + n.slice(0,2) + ") " + n.slice(2,6) + "-" + n.slice(6);
     return "(" + n.slice(0,2) + ") " + n.slice(2,7) + "-" + n.slice(7);
   }
-  function gravar(){
-    if (!CADASTRO) return;
-    if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return; /* prévia local nunca grava pedido falso */
+  /* 12/12/2026, pedido do Guilherme ("ponto chave da estrutura"): quem digita um WhatsApp válido e não termina
+     fica salvo como "incompleto", com o passo em que parou. O mesmo registro vira "completo" se a pessoa seguir
+     (o sistema do Garden junta pelo celular em 24 h; o CRM da Gabi, pelo telefone). Dois destinos: o sistema do
+     Garden (CADASTRO) e o CRM da Gabi pelo n8n (SEGUNDO, vazio = desligado). Se a rede cair, o envio fica numa
+     fila no navegador e sai na próxima visita ou quando a rede voltar. Nome e telefone nunca vão para a Meta
+     ou o Google: a medição só recebe o passo. */
+  var CAP = window.GARDEN_CAPTURA || {};
+  var SEGUNDO = CAP.segundo || "https://n8n-kl.senlux.com.br/webhook/garden-site-contato";
+  var FILA = "garden_fila", FILA_MAX = 10, FILA_DIAS = 7, PARCIAIS_MAX = 2;
+  var sessao = "", parciais = 0, ultimoParcial = "", concluido = false, espera = null;
+  function local(){ return /^(localhost|127\.|\[::1\])/.test(location.hostname); } /* prévia local nunca grava pedido falso */
+  function novaSessao(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+
+  function corpoCadastro(estado, passo){
     var o = {};
     try { o = JSON.parse(sessionStorage.getItem("garden_origem") || "{}"); } catch(e){}
-    var corpo = JSON.stringify({ nome: r.nome, celular: r.celular, evento: r.tipo || "", quando: r.quando || "",
+    return { nome: r.nome || "", celular: r.celular, evento: r.tipo || "", quando: r.quando || "",
       pessoas: r.convidados || "", proposta: r.proposta || "", formato: r.formato || "", origem: origem,
-      etiqueta: (marca() || "").replace(/^-/, ""), fonte: o.fonte || "", campanha: o.campanha || "", pagina: location.pathname });
-    try { fetch(CADASTRO, { method: "POST", mode: "cors", keepalive: true, credentials: "omit",
-      headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: corpo }).catch(function(){}); } catch(e){}
+      etiqueta: (marca() || "").replace(/^-/, ""), fonte: o.fonte || "", campanha: o.campanha || "", pagina: location.pathname,
+      estado: estado, passo: passo || "", sessao: sessao, aviso: "contato-v1" };
+  }
+
+  function lerFila(){
+    try {
+      var f = JSON.parse(localStorage.getItem(FILA) || "[]"), corte = Date.now() - FILA_DIAS * 864e5;
+      return Array.isArray(f) ? f.filter(function(x){ return x && x.u && x.c && x.t > corte; }) : [];
+    } catch(e){ return []; }
+  }
+  function gravarFila(f){ try { if (f.length) localStorage.setItem(FILA, JSON.stringify(f.slice(-FILA_MAX))); else localStorage.removeItem(FILA); } catch(e){} }
+  /* um item por destino e celular: o envio novo substitui o velho, então a fila nunca duplica a pessoa */
+  function chave(x){ return x.u + "|" + x.c.celular; }
+  function porNaFila(item){
+    var f = lerFila().filter(function(x){ return chave(x) !== chave(item); });
+    f.push(item); gravarFila(f);
+  }
+  function tirarDaFila(item){
+    gravarFila(lerFila().filter(function(x){ return !(chave(x) === chave(item) && x.t <= item.t); }));
+  }
+
+  /* 2xx: chegou. 4xx (menos 429): o servidor recusou o dado, reenviar não adianta. Resto: fica na fila. */
+  function mandar(item){
+    try {
+      return fetch(item.u, { method: "POST", mode: "cors", keepalive: true, credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" }, body: JSON.stringify(item.c) })
+        .then(function(res){ if (res.ok || (res.status >= 400 && res.status < 500 && res.status !== 429)) tirarDaFila(item); })
+        .catch(function(){});
+    } catch(e){ return null; }
+  }
+
+  function salvar(estado, passo){
+    if (local() || !r.celular) return;
+    var corpo = corpoCadastro(estado, passo), agora = Date.now();
+    [CADASTRO, SEGUNDO].forEach(function(u){
+      if (!u) return;
+      var item = { u: u, c: corpo, t: agora };
+      porNaFila(item);   /* entra na fila antes de sair: se a página fechar no meio, sai na próxima visita */
+      mandar(item);
+    });
+  }
+  function reenviar(){ if (!local()) lerFila().forEach(mandar); }
+
+  /* parcial: só com WhatsApp válido, só se mudou algo, no máximo 2 por abertura (o sistema aceita 6 por hora
+     por celular; parcial + parcial + final = 3) */
+  function parcial(passo){
+    if (concluido || !r.celular || parciais >= PARCIAIS_MAX) return;
+    var marcaParcial = [r.celular, r.nome || "", r.tipo, r.quando, r.convidados, r.formato, r.proposta].join("|");
+    if (marcaParcial === ultimoParcial) return;
+    ultimoParcial = marcaParcial; parciais++;
+    salvar("incompleto", passo);
+    medir("funil_parcial", { passo: passo, origem: origem });
+  }
+
+  function gravar(){
+    if (!CADASTRO) return;
+    concluido = true; clearTimeout(espera);
+    salvar("completo", "fim");
   }
 
   function mensagem(){
@@ -186,8 +252,24 @@
       iNome.value = r.nome || ""; iCel.value = r.celular ? mascara(r.celular.slice(2)) : "";
       var erro = doc.createElement("p"); erro.className = "funil__erro"; erro.setAttribute("role","alert"); erro.hidden = true; corpo.appendChild(erro);
       var lgpd = doc.createElement("p"); lgpd.className = "funil__dica";
-      lgpd.textContent = r.tipo === "empresa" ? "Usamos só para falar com você sobre o seu evento." : "Em seguida abrimos o WhatsApp, com horários para a sua visita. Usamos seu contato só para falar sobre o seu evento."; corpo.appendChild(lgpd);
-      iCel.addEventListener("input", function(){ iCel.value = mascara(iCel.value); });
+      /* 12/12: aviso de uso do dado (LGPD) antes de digitar, porque o contato fica salvo mesmo sem terminar */
+      lgpd.textContent = (r.tipo === "empresa" ? "" : "Em seguida abrimos o WhatsApp, com horários para a sua visita. ") +
+        "Ao digitar seu WhatsApp, o Garden guarda seu contato e suas respostas, mesmo se você não terminar, só para falar sobre o seu evento."; corpo.appendChild(lgpd);
+      /* 12/12: WhatsApp válido digitado já vale como contato incompleto (salvo 1,5 s depois de parar de digitar
+         ou ao fechar o funil e sair da página); o botão final continua sendo o único que abre o WhatsApp */
+      function capturar(agora){
+        var cel = celular(iCel.value);
+        if (!cel) return;
+        r.celular = cel;
+        var nm = iNome.value.replace(/\s+/g, " ").trim().slice(0, 60);
+        if (nm.length >= 2) r.nome = nm;
+        clearTimeout(espera);
+        var passo = r.direto ? "direto" : "nome";
+        if (agora) parcial(passo); else espera = setTimeout(function(){ parcial(passo); }, 1500);
+      }
+      iCel.addEventListener("input", function(){ iCel.value = mascara(iCel.value); capturar(false); });
+      iNome.addEventListener("input", function(){ if (celular(iCel.value)) capturar(false); });
+      fecharParcial = function(){ if (!concluido) capturar(true); };
       iNome.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); iCel.focus(); } });
       iCel.addEventListener("keydown", function(e){ if (e.key === "Enter"){ e.preventDefault(); seguir.click(); } });
       seguir.hidden = false;
@@ -245,6 +327,7 @@
 
   function abrir(org, preset, prop, quando){
     origem = org || pagina; r = {}; i = 0; vistos = {};
+    sessao = novaSessao(); parciais = 0; ultimoParcial = ""; concluido = false; fecharParcial = null; clearTimeout(espera);
     if (!preset && pagina === "noivas-e-debutantes") preset = "festa";
     pre = !!preset;
     if (preset){ r.tipo = preset; i = 1; }
@@ -256,6 +339,15 @@
     if (r.quando){ vistos.quando = 1; medir("funil_resposta", { passo: "quando", valor: r.quando, origem: origem }); }
     if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open","");
   }
+
+  /* 12/12: fechar o funil, trocar de aba ou sair da página com WhatsApp válido digitado salva o incompleto na hora */
+  var fecharParcial = null;
+  function saindo(){ if (fecharParcial) fecharParcial(); }
+  d.addEventListener("close", saindo);
+  window.addEventListener("pagehide", saindo);
+  doc.addEventListener("visibilitychange", function(){ if (doc.visibilityState === "hidden") saindo(); });
+  window.addEventListener("online", reenviar);
+  reenviar();   /* o que ficou na fila de uma visita anterior sai agora */
 
   $(".funil__fechar").addEventListener("click", function(){ d.close(); });
   $(".funil__voltar").addEventListener("click", function(){ if (i > 0){ i--; render(); } });
