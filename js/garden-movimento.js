@@ -76,14 +76,12 @@
               end:function(){ return "+=" + distancia(); }, scrub:1, invalidateOnRefresh:true,
               onUpdate:function(self){ if (barra) gsap.set(barra, { scaleX:self.progress }); } }
           });
+          sec._passeioST = anda.scrollTrigger;
           imgs.forEach(function(img){
             gsap.fromTo(img, { xPercent:-6 }, { xPercent:6, ease:"none",
               scrollTrigger:{ trigger:img.closest(".passeio__foto"), containerAnimation:anda, start:"left right", end:"right left", scrub:true } });
           });
-          gsap.utils.toArray(".passeio__foto", sec).forEach(function(f){
-            gsap.from(f, { autoAlpha:0, y:40, duration:1.1, ease:CURVA,
-              scrollTrigger:{ trigger:f, containerAnimation:anda, start:"left 92%", toggleActions:"play none none none" } });
-          });
+          /* as fotos ficam sempre visíveis: o "aparecer" deixava o passeio vazio ao chegar (12/12) */
         } else {
           gsap.from(gsap.utils.toArray(".passeio__foto", sec), { autoAlpha:0, x:40, duration:1.1, ease:CURVA, stagger:.1,
             scrollTrigger:{ trigger:janela || sec, start:"top 85%", once:true } });

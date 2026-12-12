@@ -228,3 +228,42 @@ const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ abrir(e.target); io.unobserve(e.target); } }); }, { rootMargin:"200px 0px" });
   fr.forEach(function(f){ io.observe(f); });
 })();
+
+/* passeio pelo Garden: setas, contador e botão flutuante fora do caminho (12/12) */
+(function(){
+  var sec = document.querySelector(".passeio"); if (!sec) return;
+  var janela = sec.querySelector(".passeio__janela"), fotos = sec.querySelectorAll(".passeio__foto");
+  var conta = sec.querySelector(".passeio__conta b"), n = fotos.length, atual = 0;
+  if (!janela || !n) return;
+  function pad(i){ return (i < 9 ? "0" : "") + (i + 1); }
+  function marcar(i){ atual = Math.max(0, Math.min(n - 1, i)); if (conta) conta.textContent = pad(atual);
+    sec.querySelectorAll(".passeio__seta").forEach(function(b){ var p = +b.dataset.passo;
+      b.disabled = (p < 0 && atual === 0) || (p > 0 && atual === n - 1); }); }
+  function ir(i){
+    i = Math.max(0, Math.min(n - 1, i));
+    var st = sec._passeioST;
+    if (st){
+      var alvo = st.start + (st.end - st.start) * (n > 1 ? i / (n - 1) : 0);
+      if (window.GardenLenis) window.GardenLenis.scrollTo(alvo, { duration:1.1 }); else window.scrollTo({ top:alvo, behavior:"smooth" });
+    } else {
+      var f = fotos[i]; janela.scrollTo({ left:f.offsetLeft - (janela.clientWidth - f.offsetWidth) / 2, behavior:"smooth" });
+    }
+    marcar(i);
+  }
+  sec.querySelectorAll(".passeio__seta").forEach(function(b){ b.addEventListener("click", function(){ ir(atual + (+b.dataset.passo)); }); });
+  function ler(){
+    var st = sec._passeioST;
+    if (st){ marcar(Math.round(st.progress * (n - 1))); return; }
+    var meio = janela.scrollLeft + janela.clientWidth / 2, melhor = 0, d = 1e9;
+    fotos.forEach(function(f, k){ var c = f.offsetLeft + f.offsetWidth / 2, x = Math.abs(c - meio); if (x < d){ d = x; melhor = k; } });
+    marcar(melhor);
+  }
+  janela.addEventListener("scroll", ler, { passive:true });
+  window.addEventListener("scroll", function(){ if (sec._passeioST) ler(); }, { passive:true });
+  marcar(0);
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ document.documentElement.classList.toggle("no-passeio", e.isIntersecting); }); },
+      { threshold:.35 }).observe(sec);
+  }
+})();
+
