@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/css/garden-jornada.css">
 <link rel="stylesheet" href="/css/garden-premium.css">
 <link rel="stylesheet" href="/css/garden-anuncio.css">
+<link rel="stylesheet" href="/css/garden-entrar.css">
 </head>
 <body data-pagina="noivas-e-debutantes" data-publico="geral">
 <script>(function(){var q=new URLSearchParams(location.search),c=q.get("utm_campaign")||"";if(!c){try{c=JSON.parse(sessionStorage.getItem("garden_origem")||"{}").campanha||"";}catch(e){}}var p=q.get("p")||(/^casamento/.test(c)?"casamento":/^15anos/.test(c)?"15anos":"geral");if(/^(casamento|15anos|geral)$/.test(p))document.body.setAttribute("data-publico",p);})();</script>
@@ -37,12 +38,9 @@
      com o menu e o rodapé do site (18/11, pedido dele: "não dá para navegar", o site é um só); o texto de cada público (casamento, 15 anos, geral) está aqui em data-so e o js/garden-publico.js
      escolhe pelo utm_campaign do anúncio. Sem o script, aparece a versão geral. -->
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="topo" id="topo">
-  <div class="wrap topo__linha">
-    <span class="topo__marca" role="img" aria-label="Espaço Garden Eventos">
-      <img src="/img/logo-garden-240.webp" alt="" width="52" height="52" class="topo__logo">
-      <span class="topo__nome"><strong>Espaço Garden</strong><em>Eventos</em></span>
-    </span>
+<header class="topo topo--livre" id="topo">
+  <div class="topo__linha">
+    <span class="topo__marca" role="img" aria-label="Espaço Garden Eventos"><span class="topo__arco"><img src="/img/logo-garden-240.webp" alt="" width="240" height="159" class="topo__logo"></span><span class="topo__nome"><strong>Espaço Garden</strong><em>Eventos</em></span></span>
     <a class="btn btn--pequeno js-whats" href="#" data-origem="noivas-topo">Agendar visita</a>
   </div>
 </header>

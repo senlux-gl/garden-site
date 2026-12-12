@@ -22,7 +22,7 @@
 
     /* 1. topo que se afasta devagar */
     var hero = doc.querySelector(".hero");
-    if (hero){
+    if (hero && !hero.hasAttribute("data-entrar")){
       var foto = hero.querySelector(".hero__foto"), texto = hero.querySelector(".hero__texto");
       var tl = gsap.timeline({ scrollTrigger:{ trigger:hero, start:"top top", end:"bottom top", scrub:true } });
       if (foto) tl.to(foto, { yPercent:14, ease:"none" }, 0);
