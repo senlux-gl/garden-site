@@ -41,7 +41,7 @@
 
     /* céu: auroras, vagalumes e luz que segue o ponteiro */
     var ceu = doc.createElement("div"); ceu.className = "fx-ceu"; ceu.setAttribute("aria-hidden","true");
-    ceu.innerHTML = '<i class="fx-aurora"></i><i class="fx-aurora b"></i>' + (calmo ? "" : "<canvas></canvas>") + (fino && !calmo ? '<em class="fx-luz"></em>' : "");
+    ceu.innerHTML = '<i class="fx-aurora"></i><i class="fx-aurora b"></i>' + (calmo || !fino ? "" : "<canvas></canvas>") + (fino && !calmo ? '<em class="fx-luz"></em>' : "");
     hero.insertBefore(ceu, hero.querySelector(".hero__texto"));
     var mx = -1e4, my = -1e4;
     if (fino && !calmo){
