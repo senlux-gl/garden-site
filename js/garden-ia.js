@@ -6,7 +6,7 @@
    Nome, telefone e texto da conversa nunca vão para o Google nem para a Meta; o cadastro vai para o sistema do Garden. */
 (function(){
   "use strict";
-  var URL_IA = "https://n8n.janotattec.com.br/webhook/garden-site-chat";   /* vazio = desligado; ligado 12/12 */
+  var URL_IA = "https://n8n-kl.senlux.com.br/webhook/garden-site-chat";   /* vazio = desligado; ligado 12/12 */
   var cfg = window.GARDEN_IA || {};
   if (typeof cfg.url === "string") URL_IA = cfg.url;
   var doc = document;
