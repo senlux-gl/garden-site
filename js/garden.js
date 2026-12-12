@@ -267,3 +267,15 @@ const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
 })();
 
+
+/* chegar por link com #secao (ex.: "O espaço" leva a /#passeio): rola até a seção depois que a página assenta (12/12) */
+(function(){
+  if (!location.hash || location.hash.length < 2) return;
+  var alvo; try { alvo = document.querySelector(location.hash); } catch(e){ return; }
+  if (!alvo) return;
+  function ir(){
+    var y = alvo.getBoundingClientRect().top + window.pageYOffset - 72;
+    if (window.GardenLenis) window.GardenLenis.scrollTo(y, { immediate:true }); else window.scrollTo(0, y);
+  }
+  window.addEventListener("load", function(){ setTimeout(ir, 700); setTimeout(ir, 1600); });
+})();
