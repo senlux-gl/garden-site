@@ -17,7 +17,7 @@
   addEventListener("scroll", tickP, {passive:true}); tickP();
 
   var hero = doc.querySelector(".hero");
-  if (hero){
+  if (hero && !hero.hasAttribute("data-entrar")){
     /* fotos que se trocam */
     var foto = hero.querySelector(".hero__foto");
     var lista = (foto && foto.dataset.fxSlides || "").split(",").map(function(s){ return s.trim(); }).filter(Boolean);
