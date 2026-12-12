@@ -86,3 +86,17 @@
 @media (prefers-reduced-motion:reduce){
   .passeio__janela{ scroll-behavior:auto; }
 }
+
+/* passeio: setas e contador (12/12) */
+.passeio__nav{ display:flex; align-items:center; gap:1rem; margin-top:1.75rem; }
+.passeio__seta{ width:3rem; height:3rem; border-radius:999px; border:1px solid rgba(233,237,223,.35); background:transparent;
+  color:var(--base); font-size:1.15rem; cursor:pointer; transition:background .25s, border-color .25s, opacity .25s; }
+.passeio__seta:hover:not(:disabled){ background:rgba(233,237,223,.12); border-color:#E8C77A; }
+.passeio__seta:disabled{ opacity:.3; cursor:default; }
+.passeio__seta:focus-visible{ outline:2px solid #E8C77A; outline-offset:3px; }
+.passeio__conta{ font-family:var(--corpo); font-size:.85rem; letter-spacing:.14em; color:#D3DAC5; min-width:4.5rem; text-align:center; }
+.passeio__conta b{ color:#E8C77A; font-weight:600; }
+.passeio__foto figcaption{ position:relative; z-index:1; }
+/* o botão flutuante sai enquanto o passeio está na tela, para não cobrir as legendas */
+.no-passeio .flutuante{ opacity:0 !important; pointer-events:none; }
+
