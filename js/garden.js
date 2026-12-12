@@ -218,3 +218,13 @@ const calmo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   olho.observe(hero);
 })();
+
+/* 12/12: o mapa do Google só carrega quando aparece na tela (era cerca de 350 KB logo na entrada) */
+(function(){
+  var fr = document.querySelectorAll("iframe[data-mapa-src]");
+  if (!fr.length) return;
+  var abrir = function(f){ if (f.getAttribute("data-mapa-src")){ f.src = f.getAttribute("data-mapa-src"); f.removeAttribute("data-mapa-src"); } };
+  if (!("IntersectionObserver" in window)){ fr.forEach(abrir); return; }
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting){ abrir(e.target); io.unobserve(e.target); } }); }, { rootMargin:"200px 0px" });
+  fr.forEach(function(f){ io.observe(f); });
+})();

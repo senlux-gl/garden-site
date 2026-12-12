@@ -25,13 +25,21 @@
     try { sessionStorage.setItem(CHAVE, JSON.stringify(origem)); } catch(e){}
   }
 
+  /* 12/12: as bibliotecas do Google e da Meta entram depois que a página carrega ou no primeiro toque,
+     o que vier antes. Os eventos ficam na fila (dataLayer e fbq.queue) e nada se perde. */
+  var fila = [], soltou = false;
+  var soltar = function(){ if (soltou) return; soltou = true; fila.forEach(function(el){ doc.head.appendChild(el); }); };
+  var depois = function(el){ if (soltou) doc.head.appendChild(el); else fila.push(el); };
+  ["pointerdown","touchstart","keydown","scroll"].forEach(function(ev){ addEventListener(ev, soltar, { once:true, passive:true }); });
+  if (doc.readyState === "complete") setTimeout(soltar, 0); else addEventListener("load", function(){ setTimeout(soltar, 0); });
+
   var google = !!(GA4 || ADS);
   if (google){
     w.dataLayer = w.dataLayer || [];
     w.gtag = function(){ w.dataLayer.push(arguments); };
     var s = doc.createElement("script"); s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + (GA4 || ADS);
-    doc.head.appendChild(s);
+    depois(s);
     w.gtag("js", new Date());
     if (GA4) w.gtag("config", GA4);
     if (ADS) w.gtag("config", ADS);
@@ -46,7 +54,7 @@
     f.push = f; f.loaded = true; f.version = "2.0"; f.queue = [];
     var p = doc.createElement("script"); p.async = true;
     p.src = "https://connect.facebook.net/en_US/fbevents.js";
-    doc.head.appendChild(p);
+    depois(p);
     w.fbq("init", PIXEL);
     if (PIXEL_NOVO) w.fbq("init", PIXEL_NOVO);
     w.fbq("track", "PageView");
