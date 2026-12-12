@@ -1,0 +1,42 @@
+/* Espaço Garden: conversa com a Gabi no site (12/12/2026). Paleta verde, Cormorant Garamond e Inter. Fundo claro. */
+html.gia-aberto{ overflow:hidden; }
+.gia{ position:fixed; inset:0; z-index:2000; --gia-h:100dvh; --gia-t:0px; }
+.gia[hidden]{ display:none; }
+.gia__fundo{ position:absolute; inset:0; background:rgba(34,48,30,.28); }
+.gia__painel{ position:absolute; left:0; right:0; top:var(--gia-t); height:var(--gia-h); display:flex; flex-direction:column;
+  background:var(--base,#FAFAF4); color:var(--carvao,#1E1F1B); font-family:var(--corpo,"Inter",system-ui,sans-serif); animation:giaEntra .28s cubic-bezier(.2,.8,.2,1); }
+@keyframes giaEntra{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .gia__painel{ animation:none; } }
+.gia__topo{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem .7rem .7rem 1.15rem; border-bottom:1px solid var(--borda,#D8DCC4); background:var(--salvia-cl,#F1F3E4); }
+.gia__marca{ margin:0; font-family:var(--display,"Cormorant Garamond",Georgia,serif); font-size:1.35rem; line-height:1.1; font-weight:600; color:var(--mata,#33452E); }
+.gia__sub{ margin:.1rem 0 0; font-size:.78rem; color:var(--cinza,#5B5F55); }
+.gia__fechar{ width:44px; height:44px; border:0; background:none; font-size:1.8rem; line-height:1; color:var(--cinza,#5B5F55); cursor:pointer; border-radius:50%; }
+.gia__fechar:hover{ background:var(--salvia,#E4E7CE); }
+.gia__log{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:1rem 1.1rem .5rem; display:flex; flex-direction:column; gap:.6rem; }
+.gia__msg{ margin:0; max-width:86%; padding:.65rem .9rem; border-radius:14px; font-size:.97rem; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; }
+.gia__msg--gabi{ align-self:flex-start; background:var(--salvia-cl,#F1F3E4); border:1px solid var(--borda,#D8DCC4); border-bottom-left-radius:4px; }
+.gia__msg--eu{ align-self:flex-end; background:var(--mata,#33452E); color:var(--base,#FAFAF4); border-bottom-right-radius:4px; }
+.gia__msg--digitando{ color:var(--cinza,#5B5F55); font-style:italic; }
+.gia__rapidas{ display:flex; flex-wrap:wrap; gap:.45rem; padding:.2rem 1.1rem .6rem; }
+.gia__rapidas:empty{ display:none; }
+.gia__chip{ min-height:44px; padding:.45rem .95rem; border:1.5px solid var(--mata,#33452E); background:transparent; color:var(--mata,#33452E); border-radius:999px; font:600 .88rem var(--corpo,"Inter",sans-serif); cursor:pointer; }
+.gia__chip:hover{ background:var(--salvia,#E4E7CE); }
+.gia__form{ display:flex; align-items:flex-end; gap:.5rem; padding:.6rem .8rem; border-top:1px solid var(--borda,#D8DCC4); background:#fff; }
+.gia__rotulo{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.gia__texto{ flex:1; resize:none; border:1.5px solid var(--borda,#D8DCC4); border-radius:12px; padding:.65rem .8rem; font:16px/1.35 var(--corpo,"Inter",sans-serif); color:var(--carvao,#1E1F1B); background:var(--base,#FAFAF4); max-height:110px; }
+.gia__texto:focus{ outline:3px solid var(--folha-esc,#5C6C2D); outline-offset:1px; border-color:var(--folha-esc,#5C6C2D); }
+.gia__texto:disabled{ opacity:.6; }
+.gia__enviar{ min-height:44px; padding:0 1.1rem; border:1.5px solid var(--mata,#33452E); background:var(--mata,#33452E); color:var(--base,#FAFAF4); border-radius:12px; font:600 .92rem var(--corpo,"Inter",sans-serif); cursor:pointer; }
+.gia__enviar:disabled{ opacity:.5; cursor:default; }
+.gia__pe{ padding:.15rem 1rem calc(.7rem + env(safe-area-inset-bottom)); text-align:center; background:#fff; }
+.gia__whats{ display:inline-block; padding:.7rem .6rem; font-size:.88rem; color:var(--mata,#33452E); }
+.gia--whats .gia__whats{ font-weight:600; background:var(--salvia,#E4E7CE); border-radius:999px; padding:.7rem 1.2rem; }
+.gia__fim{ align-self:stretch; display:flex; justify-content:center; padding:.4rem 0 .8rem; }
+.gia__abrirwa{ width:100%; justify-content:center; }
+:focus-visible{ outline-color:var(--folha-esc,#5C6C2D); }
+
+@media (min-width:700px){
+  .gia__fundo{ background:rgba(34,48,30,.22); }
+  .gia__painel{ left:auto; right:24px; top:auto; bottom:24px; width:420px; height:min(680px, calc(100dvh - 48px));
+    border-radius:16px; border:1px solid var(--borda,#D8DCC4); box-shadow:0 30px 70px -28px rgba(20,26,18,.5); overflow:hidden; }
+}
