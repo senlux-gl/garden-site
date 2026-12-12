@@ -117,7 +117,7 @@
      fila no navegador e sai na próxima visita ou quando a rede voltar. Nome e telefone nunca vão para a Meta
      ou o Google: a medição só recebe o passo. */
   var CAP = window.GARDEN_CAPTURA || {};
-  var SEGUNDO = CAP.segundo || "";
+  var SEGUNDO = CAP.segundo || "https://n8n-kl.senlux.com.br/webhook/garden-site-contato";
   var FILA = "garden_fila", FILA_MAX = 10, FILA_DIAS = 7, PARCIAIS_MAX = 2;
   var sessao = "", parciais = 0, ultimoParcial = "", concluido = false, espera = null;
   function local(){ return /^(localhost|127\.|\[::1\])/.test(location.hostname); } /* prévia local nunca grava pedido falso */
